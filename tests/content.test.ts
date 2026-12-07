@@ -55,6 +55,12 @@ describe('estructura del contenido', () => {
           case 'encontrar_error':
             expect(e.lineaError).toBeGreaterThanOrEqual(1);
             expect(e.lineaError!).toBeLessThanOrEqual(e.codigo!.split('\n').length);
+            // pide corregir la línea, y la línea original no cuenta como corrección
+            expect(e.correccion?.length).toBeGreaterThan(0);
+            {
+              const orig = e.codigo!.split('\n')[e.lineaError! - 1].trim().replace(/\s+/g, ' ');
+              for (const c of e.correccion!) expect(c.trim().replace(/\s+/g, ' ')).not.toBe(orig);
+            }
             break;
           case 'emparejar':
             expect(e.pares!.length).toBeGreaterThanOrEqual(2);

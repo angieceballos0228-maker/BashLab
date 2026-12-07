@@ -55,6 +55,8 @@ export interface Ejercicio {
   lineas?: string[]; // en el orden correcto
   // encontrar_error: número de línea (1..n) con el error
   lineaError?: number;
+  /** encontrar_error: formas aceptadas de la línea ya corregida. */
+  correccion?: string[];
   // emparejar
   pares?: [string, string][];
   // traducir / de_memoria / tarea_terminal / escribir_script

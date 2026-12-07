@@ -1,5 +1,5 @@
 // Sección A · Unidad 5: Redirecciones y tuberías
-import { concepto, om, vf, qi, comp, ord, err, trad, mem, emp, tarea, leccion, salida, salidaDe, usa, archivo, leer } from '../dsl';
+import { concepto, om, vf, qi, comp, ord, err, trad, mem, emp, tarea, leccion, salida, salidaDe, usa, archivo, leer, script } from '../dsl';
 import type { Unidad } from '../../engine/types';
 
 export const U5: Unidad = {
@@ -42,7 +42,7 @@ export const U5: Unidad = {
       concepto('Juntar las dos salidas', '`2>&1` significa «manda los errores (2) a donde va la salida normal (1)». Ejemplo: `comando > todo.txt 2>&1`. El atajo de bash `&> todo.txt` hace lo mismo.'),
       tarea('Guarda TODO (salida y errores) de `ls notas.txt nada` en todo.txt.', [archivo('todo.txt', { contiene: 'notas.txt' }), archivo('todo.txt', { contiene: 'No such file' })], 'ls notas.txt nada > todo.txt 2>&1', 'Las dos salidas quedaron en el mismo archivo.'),
       om('¿Qué número es la salida de errores?', ['0', '1', '2', '3'], 2, '0 = entrada, 1 = salida normal, 2 = errores.'),
-      err('Angie quería esconder los errores. ¿Qué línea está mal?', 'ls nada 2> /dev/null\nls nada 2>/dev/null\nls nada > /dev/null', 3, '> solo esconde la salida normal; el error se sigue viendo. Debe ser 2>.'),
+      err('Angie quería esconder los errores. ¿Qué línea está mal?', 'ls nada 2> /dev/null\nls nada 2>/dev/null\nls nada > /dev/null', 3, '> solo esconde la salida normal; el error se sigue viendo. Debe ser 2>.', { correccion: ['ls nada 2> /dev/null', 'ls nada 2>/dev/null', 'ls nada &> /dev/null', 'ls nada &>/dev/null', 'ls nada > /dev/null 2>&1', 'ls nada >/dev/null 2>&1'] }),
       emp('Une.', [['>', 'Salida normal a archivo'], ['2>', 'Errores a archivo'], ['2>&1', 'Errores a donde va la salida'], ['/dev/null', 'Hoyo negro']], 'Redirecciones.'),
       trad('Busca «root» en /etc/shadow escondiendo el error de permiso.', 'grep root /etc/shadow 2> /dev/null', 'El error se va a /dev/null.', { debeUsar: ['redir:2>'] }),
       mem('Guarda salida y errores de `ls logs nada` en resultado.txt usando &>.', 'ls logs nada &> resultado.txt', '&> junta las dos.', { checks: [archivo('resultado.txt', { contiene: 'servicio.log' }), archivo('resultado.txt', { contiene: 'nada' })], debeUsar: ['redir:&>'] }),
@@ -60,7 +60,7 @@ export const U5: Unidad = {
       qi('cat tickets.csv | grep Abierto | grep Red', 'Dos filtros seguidos: abiertos y además de Red.'),
       om('¿Qué hace `ls | wc -l`?', ['Lista y borra', 'Cuenta cuántos archivos hay', 'Crea un archivo wc', 'Da error'], 1, 'ls produce una línea por archivo y wc -l las cuenta.'),
       ord('Ordena el comando: cuenta los tickets abiertos.', ['grep Abierto tickets.csv', '|', 'wc -l'], 'Primero se filtra, después se cuenta.'),
-      err('¿Qué línea tiene un error?', 'grep Caja equipos.txt | wc -l\ngrep Caja equipos.txt | | wc -l\ncat equipos.txt | grep Caja', 2, 'Dos | seguidos sin comando en medio.'),
+      err('¿Qué línea tiene un error?', 'grep Caja equipos.txt | wc -l\ngrep Caja equipos.txt | | wc -l\ncat equipos.txt | grep Caja', 2, 'Dos | seguidos sin comando en medio.', { correccion: ['grep Caja equipos.txt | wc -l'] }),
       trad('Muestra las líneas de tickets.csv que son de la sucursal 1003 y están Abiertas (usa dos grep con tubería).', 'grep 1003 tickets.csv | grep Abierto', 'Filtros encadenados.', { debeUsar: ['pipe'] }),
       mem('Cuenta cuántas líneas con ERROR hay en logs/servicio.log usando grep y wc con tubería.', 'grep ERROR logs/servicio.log | wc -l', 'grep | wc -l.', { debeUsar: ['pipe'] }),
     ]),
@@ -90,6 +90,12 @@ export const U5: Unidad = {
       tarea('Guarda en ips.txt solo las IPs de equipos.txt (sin comentarios ni líneas vacías).', [archivo('ips.txt', { contenido: '10.15.3.10\n10.15.3.21\n10.15.3.22\n10.15.3.23\n10.15.3.40\n10.15.3.41' })], "grep -v '^#' equipos.txt | grep . | cut -d'|' -f1 > ips.txt", 'Tubería y al final > para guardar.'),
       vf('En una tubería, `> archivo` normalmente va al final.', true, 'Así guardas el resultado final de toda la cadena.'),
       emp('Une.', [['<', 'Archivo como entrada'], ['tee', 'Mostrar y guardar a la vez'], ['tr', 'Cambiar caracteres'], ['|', 'Conectar comandos']], 'Repaso.'),
+      script(
+        'Tu primer script: escribe un archivo con comandos (uno por línea) que primero muestre las líneas con ERROR de logs/servicio.log y después cuántas son. La primera línea ya está: `#!/bin/bash` le dice al sistema que lo corra bash.',
+        '#!/bin/bash\n# Reporte rápido de errores\ngrep ERROR logs/servicio.log\ngrep ERROR logs/servicio.log | wc -l\n',
+        'Un script es solo una lista de comandos guardada en un archivo. En la Sección B aprenderás a hacerlos mucho más poderosos.',
+        { archivoScript: 'reporte.sh', debeUsar: ['cmd:grep'] },
+      ),
       mem('Muestra el contenido de notas.txt en MAYÚSCULAS usando tr y <.', 'tr a-z A-Z < notas.txt', 'tr con <.', { debeUsar: ['redir:<'] }),
     ]),
     leccion(
@@ -104,7 +110,7 @@ export const U5: Unidad = {
         qi('ls nada 2>&1 | wc -l', 'Con 2>&1 el error entra a la tubería y wc lo cuenta.'),
         emp('Une.', [['>', 'Reemplaza'], ['>>', 'Agrega'], ['2>', 'Errores'], ['|', 'Tubería'], ['<', 'Entrada']], 'Repaso.'),
         trad('Muestra las categorías de tickets sin repetir y ordenadas (sin el encabezado).', 'tail -n +2 tickets.csv | cut -d, -f3 | sort -u', 'tail | cut | sort -u.'),
-        err('¿Qué línea borra el contenido de notas.txt sin querer?', 'echo hola >> notas.txt\ncat notas.txt > copia.txt\necho hola > notas.txt\nwc -l < notas.txt', 3, '> reemplaza todo el contenido de notas.txt.'),
+        err('¿Qué línea borra el contenido de notas.txt sin querer?', 'echo hola >> notas.txt\ncat notas.txt > copia.txt\necho hola > notas.txt\nwc -l < notas.txt', 3, '> reemplaza todo el contenido de notas.txt.', { correccion: ['echo hola >> notas.txt'] }),
         vf('`sort | uniq -c` cuenta cuántas veces aparece cada línea.', true, 'Es la receta clásica.'),
         mem('Muestra las 3 primeras sucursales en mayúsculas (head y tr con tubería).', 'head -n 3 sucursales.txt | tr a-z A-Z', 'head | tr.'),
         comp('Completa para guardar salida y errores en log.txt.', 'ls logs nada > log.txt ___', ['2>&1'], ['2>&1', '2>', '&1', '>&2'], '2>&1 al final.'),

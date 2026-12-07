@@ -33,6 +33,7 @@ export interface TermOptions {
   openEditor?: (req: EditorRequest) => Promise<void>;
   historyKey?: string;
   greeting?: string;
+  cwd?: string;
 }
 
 const THEME = {
@@ -165,7 +166,7 @@ export class TermSession implements TtyInput {
   }
 
   private newShell() {
-    this.sh = newShell(this.machine, this.host, { user: this.opts.user, interactive: true, name: 'bash' });
+    this.sh = newShell(this.machine, this.host, { user: this.opts.user, interactive: true, name: 'bash', cwd: this.opts.cwd });
     this.sh.fds = [In.tty(this), this.outStream(false), this.outStream(true)];
     // ~/.bashrc (alias ll, la...)
     const rc = this.sh.home() + '/.bashrc';
@@ -176,9 +177,10 @@ export class TermSession implements TtyInput {
   }
 
   /** Cambia de mundo (Laboratorio: "reiniciar"). */
-  reset(machine: Machine, greeting?: string) {
+  reset(machine: Machine, greeting?: string, cwd?: string) {
     if (this.readReq) this.finishRead(null);
     this.machine = machine;
+    this.opts.cwd = cwd;
     this.pending = [];
     this.buf = '';
     this.cur = 0;

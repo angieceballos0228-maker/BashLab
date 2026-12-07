@@ -64,7 +64,7 @@ export const U4: Unidad = {
       concepto('Patrones con espacios', 'Si lo que buscas tiene espacios, ponlo entre comillas: `grep "Las Palmas" sucursales.txt`.'),
       qi("grep 'Del Valle' sucursales.txt", 'Las comillas hacen que «Del Valle» sea un solo patrón.'),
       qi('grep Impresoras tickets.csv', 'Si no encuentra nada, grep no imprime nada.'),
-      err('¿Qué línea tiene un error?', 'grep ERROR logs/servicio.log\ngrep Rio Azul sucursales.txt\ngrep 1007 sucursales.txt', 2, 'Sin comillas, grep busca «Rio» en los archivos «Azul» y sucursales.txt. Debe ser grep "Rio Azul" sucursales.txt.'),
+      err('¿Qué línea tiene un error?', 'grep ERROR logs/servicio.log\ngrep Rio Azul sucursales.txt\ngrep 1007 sucursales.txt', 2, 'Sin comillas, grep busca «Rio» en los archivos «Azul» y sucursales.txt. Debe ser grep "Rio Azul" sucursales.txt.', { correccion: ['grep "Rio Azul" sucursales.txt', "grep 'Rio Azul' sucursales.txt"] }),
       trad('Busca en /etc/hosts la línea de master.', 'grep master /etc/hosts', 'grep patrón archivo.'),
       mem('Busca las líneas con WARN en logs/servicio.log.', 'grep WARN logs/servicio.log', 'grep WARN.'),
     ]),

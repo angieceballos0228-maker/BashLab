@@ -18,10 +18,13 @@ export const SECCIONES: Seccion[] = [
 
 /** Secciones que vienen en fases posteriores (se muestran bloqueadas en el mapa). */
 export const PROXIMAS: { id: string; titulo: string; descripcion: string }[] = [
-  { id: 'B', titulo: 'Sección B · Tus primeros scripts', descripcion: 'Variables, comillas, condiciones, ciclos y funciones.' },
-  { id: 'C', titulo: 'Sección C · Texto como profesional', descripcion: 'Expresiones regulares, sed, awk y reportes.' },
-  { id: 'D', titulo: 'Sección D · Redes y servidores', descripcion: 'ping, ssh, sucursales y la librería ceda_script.sh.' },
-  { id: 'E', titulo: 'Sección E · Scripts de soporte', descripcion: 'Proyectos reales de supervisión, paso a paso.' },
+  { id: 'B', titulo: 'Sección B · Tus primeros scripts', descripcion: 'Tu primer script, variables, comillas, cuentas, read y argumentos.' },
+  { id: 'C', titulo: 'Sección C · Decisiones y repeticiones', descripcion: 'Códigos de salida, if, case, for, while y leer archivos línea por línea.' },
+  { id: 'D', titulo: 'Sección D · Organizar tu código', descripcion: 'Funciones, arreglos, asociativos, expansiones, source y librerías.' },
+  { id: 'E', titulo: 'Sección E · Procesar texto como experta', descripcion: 'Expresiones regulares, cut/sort/uniq, awk, sed y tablas con printf.' },
+  { id: 'F', titulo: 'Sección F · Hablar con otros servidores', descripcion: 'Here-docs, local vs remoto, ssh/rsh y dbaccess (todo simulado).' },
+  { id: 'G', titulo: 'Sección G · Programas robustos', descripcion: 'Señales y trap, read avanzado, monitoreo en vivo y depuración.' },
+  { id: 'H', titulo: 'Sección H · Jefe final: los scripts reales', descripcion: 'La librería ceda_script.sh, cinco scripts reales, proyecto final, examen y certificado.' },
 ];
 
 export function todasLasUnidades(): Unidad[] {
