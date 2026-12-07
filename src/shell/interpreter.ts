@@ -9,6 +9,7 @@ import { expandWords, expandString, expandPattern, expandRegex, expandArithWord,
 import { matchGlob } from './pattern';
 import { BUILTINS, SPECIAL_BUILTINS } from './builtins';
 import type { CommandImpl } from '../commands/types';
+import { shellQuote } from './printf';
 
 // ---------------------------------------------------------------- señales de control
 export class ExitSignal {
@@ -654,6 +655,47 @@ export class Shell {
     return status;
   }
 
+  /**
+   * Ejecuta lo que la persona escribió en la terminal (modo interactivo).
+   * Regresa 'incomplete' si falta texto (PS2), o el código de salida.
+   */
+  async runInteractive(src: string): Promise<{ status: number; incomplete?: boolean; exit?: number }> {
+    let list: List;
+    try {
+      list = new Parser(src, { interactive: true, lineBase: 1 }).parseAll();
+    } catch (e) {
+      if (e instanceof ParseError) {
+        if (e.kind === 'incomplete') return { status: 0, incomplete: true };
+        for (const l of e.lines) await this.stderr().write(`bash: ${l}\n`);
+        this.lastStatus = 2;
+        return { status: 2 };
+      }
+      throw e;
+    }
+    this.line = 1;
+    try {
+      const st = await this.execList(list);
+      this.lastStatus = st;
+      return { status: st };
+    } catch (e) {
+      if (e instanceof ExitSignal) {
+        const code = await this.runExitTrap(e.code);
+        return { status: code, exit: code };
+      }
+      if (e instanceof KilledSignal) {
+        this.lastStatus = e.code;
+        return { status: e.code };
+      }
+      if (e instanceof ShellError) {
+        await this.err(e.message);
+        this.lastStatus = e.status;
+        return { status: e.status };
+      }
+      if (e instanceof ReturnSignal || e instanceof LoopSignal) return { status: this.lastStatus };
+      throw e;
+    }
+  }
+
   async runExitTrap(status = this.lastStatus): Promise<number> {
     const t = this.traps.get('EXIT');
     if (t) {
@@ -1263,7 +1305,19 @@ export class Shell {
     return st;
   }
 
+  aliasGuard = new Set<string>();
+
   async dispatch(name: string, argv: string[], temp: Map<string, string>, declArgs: (string | { assign: Assign })[] | null): Promise<number> {
+    if (this.interactive && this.aliases.has(name) && !this.aliasGuard.has(name)) {
+      // expansión de alias (aproximada: se aplica sobre la palabra ya expandida)
+      const src = [this.aliases.get(name)!, ...argv.slice(1).map((a) => shellQuote(a))].join(' ');
+      this.aliasGuard.add(name);
+      try {
+        return await this.evalString(src, 'alias');
+      } finally {
+        this.aliasGuard.delete(name);
+      }
+    }
     const fn = this.funcs.get(name);
     const bi = BUILTINS[name];
     if (fn && !SPECIAL_BUILTINS.has(name)) {

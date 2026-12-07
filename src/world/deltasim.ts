@@ -81,6 +81,11 @@ export const HOSTS_LOCAL = `127.0.0.1	localhost
 127.0.1.1	deltasim
 10.0.0.5	master
 10.0.0.8	respaldos
+10.15.3.10	servidor1003
+10.15.3.40	recepcion1003
+10.15.3.41	verificador1003
+10.15.7.40	recepcion1007
+10.15.7.41	verificador1007
 
 # Sucursales: sucNNNN.ff (se resuelven por DNS)
 `;
