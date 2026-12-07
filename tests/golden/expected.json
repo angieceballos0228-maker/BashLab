@@ -1,0 +1,2202 @@
+{
+ "echo simple": {
+  "stdout": "hola mundo\n",
+  "stderr": "",
+  "status": 0
+ },
+ "echo espacios": {
+  "stdout": "hola mundo\n",
+  "stderr": "",
+  "status": 0
+ },
+ "echo -n": {
+  "stdout": "holafin\n",
+  "stderr": "",
+  "status": 0
+ },
+ "echo -e": {
+  "stdout": "a\tb\nc\n",
+  "stderr": "",
+  "status": 0
+ },
+ "echo -e octal": {
+  "stdout": "AB\n",
+  "stderr": "",
+  "status": 0
+ },
+ "echo sin -e": {
+  "stdout": "a\\tb\n",
+  "stderr": "",
+  "status": 0
+ },
+ "echo -ne": {
+  "stdout": "x\n",
+  "stderr": "",
+  "status": 0
+ },
+ "echo -E": {
+  "stdout": "a\\nb\n",
+  "stderr": "",
+  "status": 0
+ },
+ "echo \\c": {
+  "stdout": "uno\n",
+  "stderr": "",
+  "status": 0
+ },
+ "comillas simples": {
+  "stdout": "hola   $HOME \\n\n",
+  "stderr": "",
+  "status": 0
+ },
+ "comillas dobles": {
+  "stdout": "hola   mundo\n",
+  "stderr": "",
+  "status": 0
+ },
+ "comillas mezcladas": {
+  "stdout": "a1b\n",
+  "stderr": "",
+  "status": 0
+ },
+ "escape fuera": {
+  "stdout": "$x \"y\" a b\n",
+  "stderr": "",
+  "status": 0
+ },
+ "escape dentro": {
+  "stdout": "$x \" \\ \\a\n",
+  "stderr": "",
+  "status": 0
+ },
+ "ansi c": {
+  "stdout": "a\tb A it's\n",
+  "stderr": "",
+  "status": 0
+ },
+ "comilla en dobles": {
+  "stdout": "it's\ndice \"hola\"\n",
+  "stderr": "",
+  "status": 0
+ },
+ "vacio entre comillas": {
+  "stdout": " a  b$\n",
+  "stderr": "",
+  "status": 0
+ },
+ "concat": {
+  "stdout": "unodos uno_dos uno-dos\n",
+  "stderr": "",
+  "status": 0
+ },
+ "dolar solo": {
+  "stdout": "$ $ a$\n",
+  "stderr": "",
+  "status": 0
+ },
+ "comentarios": {
+  "stdout": "a\nb#no\n",
+  "stderr": "",
+  "status": 0
+ },
+ "variable": {
+  "stdout": "Ana Maria\nAna Maria\n",
+  "stderr": "",
+  "status": 0
+ },
+ "variable vacia": {
+  "stdout": "[]\n[]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "no definida": {
+  "stdout": "[]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "llaves pegadas": {
+  "stdout": "abcdef .\n",
+  "stderr": "",
+  "status": 0
+ },
+ "asignacion con espacios": {
+  "stdout": "127\n",
+  "stderr": "script.sh: line 1: nombre: command not found\n",
+  "status": 0
+ },
+ "asignacion prefijo": {
+  "stdout": "2\n1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "export": {
+  "stdout": "1\n[]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "unset": {
+  "stdout": "[]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "readonly": {
+  "stdout": "",
+  "stderr": "script.sh: line 1: r: readonly variable\n",
+  "status": 1
+ },
+ "readonly unset": {
+  "stdout": "1\n",
+  "stderr": "script.sh: line 1: unset: r: cannot unset: readonly variable\n",
+  "status": 0
+ },
+ "append": {
+  "stdout": "abcd\n",
+  "stderr": "",
+  "status": 0
+ },
+ "numero en nombre": {
+  "stdout": "a b\n",
+  "stderr": "",
+  "status": 0
+ },
+ "nombre invalido": {
+  "stdout": "127\n",
+  "stderr": "script.sh: line 1: 1x=a: command not found\n",
+  "status": 0
+ },
+ "dolar numero": {
+  "stdout": "a a0 j k\n",
+  "stderr": "",
+  "status": 0
+ },
+ "posicionales": {
+  "stdout": "2\n[uno]\n[dos tres]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "dolar estrella": {
+  "stdout": "[a b c]\n<a>\n<b>\n<c>\n",
+  "stderr": "",
+  "status": 0
+ },
+ "ifs estrella": {
+  "stdout": "a,b,c\n",
+  "stderr": "",
+  "status": 0
+ },
+ "shift": {
+  "stdout": "b c\n0\n",
+  "stderr": "",
+  "status": 0
+ },
+ "shift fuera": {
+  "stdout": "1 1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "dolar cero": {
+  "stdout": "script.sh\n",
+  "stderr": "",
+  "status": 0
+ },
+ "dolar pregunta": {
+  "stdout": "0\n1\n7\n",
+  "stderr": "",
+  "status": 0
+ },
+ "dolar guion": {
+  "stdout": "1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "default": {
+  "stdout": "def def2\nd3 []\n",
+  "stderr": "",
+  "status": 0
+ },
+ "assign default": {
+  "stdout": "asignado\nasignado\n",
+  "stderr": "",
+  "status": 0
+ },
+ "alt": {
+  "stdout": "[alt] []\n",
+  "stderr": "",
+  "status": 0
+ },
+ "error param": {
+  "stdout": "",
+  "stderr": "script.sh: line 1: q: falta q\n",
+  "status": 1
+ },
+ "error param mensaje default": {
+  "stdout": "",
+  "stderr": "script.sh: line 1: x: parameter null or not set\n",
+  "status": 1
+ },
+ "longitud": {
+  "stdout": "4\n0\n",
+  "stderr": "",
+  "status": 0
+ },
+ "quitar prefijo": {
+  "stdout": "opt/ficticias/programs/a.sh a.sh\n",
+  "stderr": "",
+  "status": 0
+ },
+ "quitar sufijo": {
+  "stdout": "archivo.tar archivo\n",
+  "stderr": "",
+  "status": 0
+ },
+ "reemplazo": {
+  "stdout": "a+b-c a+b+c X-b-c a-b-Y\n",
+  "stderr": "",
+  "status": 0
+ },
+ "reemplazo vacio": {
+  "stdout": "abc\n",
+  "stderr": "",
+  "status": 0
+ },
+ "substr": {
+  "stdout": "cdef bcd ef de\n",
+  "stderr": "",
+  "status": 0
+ },
+ "substr largo negativo": {
+  "stdout": "bcde\n",
+  "stderr": "",
+  "status": 0
+ },
+ "mayusculas": {
+  "stdout": "HOLA MUNDO hola mundo Hola Mundo\n",
+  "stderr": "",
+  "status": 0
+ },
+ "indirecta": {
+  "stdout": "valor\n",
+  "stderr": "",
+  "status": 0
+ },
+ "dash dash": {
+  "stdout": "-\n7\n",
+  "stderr": "",
+  "status": 0
+ },
+ "patron con comodin": {
+  "stdout": "suc1003 1003.ff\n",
+  "stderr": "",
+  "status": 0
+ },
+ "patron clase": {
+  "stdout": "abc###\n",
+  "stderr": "",
+  "status": 0
+ },
+ "default con espacios": {
+  "stdout": "a  b a b\n",
+  "stderr": "",
+  "status": 0
+ },
+ "nested default": {
+  "stdout": "bb\n",
+  "stderr": "",
+  "status": 0
+ },
+ "dirbase": {
+  "stdout": "/opt/x/programs/..\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arit basica": {
+  "stdout": "7 9 3 1 1024\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arit vars": {
+  "stdout": "8 15 2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arit negativos": {
+  "stdout": "-2 -1 -5\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arit comparacion": {
+  "stdout": "1 0 1 0 0 1 0\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arit ternario": {
+  "stdout": "10\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arit asignacion": {
+  "stdout": "6\n7\n6\n12\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arit pre post": {
+  "stdout": "5 6 7 7\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arit (( )) codigo": {
+  "stdout": "1\n0\n1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arit hex octal": {
+  "stdout": "31 8 5 255\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arit division cero": {
+  "stdout": "",
+  "stderr": "script.sh: line 1: 1/0: division by 0 (error token is \"0\")\n",
+  "status": 1
+ },
+ "arit en (( )) error": {
+  "stdout": "1\n",
+  "stderr": "script.sh: line 1: ((: 5/0: division by 0 (error token is \"0\")\n",
+  "status": 0
+ },
+ "arit var recursiva": {
+  "stdout": "6\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arit var vacia": {
+  "stdout": "1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arit bits": {
+  "stdout": "1 7 6 16 64 -1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arit coma": {
+  "stdout": "20\n",
+  "stderr": "",
+  "status": 0
+ },
+ "let": {
+  "stdout": "5\n10\n1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arit arreglo": {
+  "stdout": "215 20\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arit octeto": {
+  "stdout": "10.215.3.121\n",
+  "stderr": "",
+  "status": 0
+ },
+ "minutos": {
+  "stdout": "2m5s\n",
+  "stderr": "",
+  "status": 0
+ },
+ "integer declare": {
+  "stdout": "8\n8\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arit 08 invalido": {
+  "stdout": "",
+  "stderr": "script.sh: line 1: 08: value too great for base (error token is \"08\")\n",
+  "status": 1
+ },
+ "cmd subst": {
+  "stdout": "[hola]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "cmd subst saltos": {
+  "stdout": "[a\nb]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "backticks": {
+  "stdout": "uno\n",
+  "stderr": "",
+  "status": 0
+ },
+ "anidada": {
+  "stdout": "adentro\n",
+  "stderr": "",
+  "status": 0
+ },
+ "cmd subst split": {
+  "stdout": "<a>\n<b>\n<c>\n",
+  "stderr": "",
+  "status": 0
+ },
+ "cmd subst quoted": {
+  "stdout": "a   b\n",
+  "stderr": "",
+  "status": 0
+ },
+ "cmd subst status": {
+  "stdout": "1\n0\n",
+  "stderr": "",
+  "status": 0
+ },
+ "cmd subst no afecta": {
+  "stdout": "1 2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "cmd subst exit": {
+  "stdout": "3\n",
+  "stderr": "",
+  "status": 0
+ },
+ "split no comillas": {
+  "stdout": "<a>\n<b>\n<c>\n",
+  "stderr": "",
+  "status": 0
+ },
+ "split comillas": {
+  "stdout": "<a   b c>\n",
+  "stderr": "",
+  "status": 0
+ },
+ "ifs custom": {
+  "stdout": "<a>\n<b>\n<>\n<c>\n",
+  "stderr": "",
+  "status": 0
+ },
+ "ifs vacio": {
+  "stdout": "<a b>\n",
+  "stderr": "",
+  "status": 0
+ },
+ "ifs espacio+coma": {
+  "stdout": "<a>\n<b>\n<c>\n",
+  "stderr": "",
+  "status": 0
+ },
+ "vacio desaparece": {
+  "stdout": "<a>\n<b>\n<>\n<c>\n",
+  "stderr": "",
+  "status": 0
+ },
+ "glob": {
+  "stdout": "a.txt b.txt\na.txt b.txt c.log script.sh\nc.log\n",
+  "stderr": "",
+  "status": 0
+ },
+ "glob sin match": {
+  "stdout": "*.nada\n",
+  "stderr": "",
+  "status": 0
+ },
+ "glob comillas": {
+  "stdout": "*.txt *\n",
+  "stderr": "",
+  "status": 0
+ },
+ "glob ocultos": {
+  "stdout": "script.sh visible\n.oculto\n",
+  "stderr": "",
+  "status": 0
+ },
+ "glob clase": {
+  "stdout": "a1 b1 a2 a2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "glob carpeta": {
+  "stdout": "d/x.sh d/e/y.sh\n",
+  "stderr": "",
+  "status": 0
+ },
+ "glob en variable": {
+  "stdout": "q1 q2 q*\n",
+  "stderr": "",
+  "status": 0
+ },
+ "llaves": {
+  "stdout": "a b c x1y x2y 1 2 3 4 5 5 4 3 2 1 a b c d e\n",
+  "stderr": "",
+  "status": 0
+ },
+ "llaves anidadas": {
+  "stdout": "ac b1c b2c\n",
+  "stderr": "",
+  "status": 0
+ },
+ "llaves paso": {
+  "stdout": "0 3 6 9 01 02 03\n",
+  "stderr": "",
+  "status": 0
+ },
+ "llaves no": {
+  "stdout": "{a} {} {a..} a{b\n",
+  "stderr": "",
+  "status": 0
+ },
+ "llaves comillas": {
+  "stdout": "{a,b} x y\n",
+  "stderr": "",
+  "status": 0
+ },
+ "tilde": {
+  "stdout": "/casa /casa/x ~\n",
+  "stderr": "",
+  "status": 0
+ },
+ "redir >": {
+  "stdout": "dos\n",
+  "stderr": "",
+  "status": 0
+ },
+ "redir >>": {
+  "stdout": "uno\ndos\n",
+  "stderr": "",
+  "status": 0
+ },
+ "redir <": {
+  "stdout": "2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "redir 2>": {
+  "stdout": "2\nls: cannot access '/nada': No such file or directory\n",
+  "stderr": "",
+  "status": 0
+ },
+ "redir 2>&1": {
+  "stdout": "ls: cannot access '/nada': No such file or directory\n",
+  "stderr": "",
+  "status": 0
+ },
+ "redir orden": {
+  "stdout": "ls: cannot access '/nada': No such file or directory\n[]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "redir &>": {
+  "stdout": "1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "dev null": {
+  "stdout": "2\n",
+  "stderr": "",
+  "status": 0
+ },
+ ">&2": {
+  "stdout": "bien\n",
+  "stderr": "error\n",
+  "status": 0
+ },
+ "dev stderr": {
+  "stdout": "",
+  "stderr": "script.sh: line 1: /dev/stderr: No such device or address\n",
+  "status": 1
+ },
+ "redir no existe": {
+  "stdout": "1\n",
+  "stderr": "script.sh: line 1: noexiste: No such file or directory\n",
+  "status": 0
+ },
+ "redir carpeta": {
+  "stdout": "1\n",
+  "stderr": "script.sh: line 1: d: Is a directory\n",
+  "status": 0
+ },
+ "redir antes": {
+  "stdout": "script.sh\nvacio\n0\n",
+  "stderr": "",
+  "status": 0
+ },
+ "redir en medio": {
+  "stdout": "hola mundo\n",
+  "stderr": "",
+  "status": 0
+ },
+ "here-doc": {
+  "stdout": "hola \n  dos\n",
+  "stderr": "",
+  "status": 0
+ },
+ "here-doc expande": {
+  "stdout": "x vale 5 y 10\nsub\n",
+  "stderr": "",
+  "status": 0
+ },
+ "here-doc literal": {
+  "stdout": "x vale $x\n$(echo no)\n",
+  "stderr": "",
+  "status": 0
+ },
+ "here-doc tabs": {
+  "stdout": "con tabs\n",
+  "stderr": "",
+  "status": 0
+ },
+ "here-doc escapado": {
+  "stdout": "$x es 1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "here-doc comillas": {
+  "stdout": "$HOME\n",
+  "stderr": "",
+  "status": 0
+ },
+ "here-doc a while": {
+  "stdout": "<uno>\n<dos>\n",
+  "stderr": "",
+  "status": 0
+ },
+ "here-string": {
+  "stdout": "hola mundo\n1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "here-string var": {
+  "stdout": "b-a\n",
+  "stderr": "",
+  "status": 0
+ },
+ "here-doc y pipe": {
+  "stdout": "ABC\n",
+  "stderr": "",
+  "status": 0
+ },
+ "here-doc en funcion": {
+  "stdout": "en func\n",
+  "stderr": "",
+  "status": 0
+ },
+ "here-doc anidado texto": {
+  "stdout": "dbaccess sas <<SQL\nselect 1\nSQL\n",
+  "stderr": "",
+  "status": 0
+ },
+ "exec fd": {
+  "stdout": "l1 l2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "pipe": {
+  "stdout": "HOLA\n",
+  "stderr": "",
+  "status": 0
+ },
+ "pipe largo": {
+  "stdout": "      2 a\n      1 b\n      1 c\n",
+  "stderr": "",
+  "status": 0
+ },
+ "pipe subshell": {
+  "stdout": "0\n",
+  "stderr": "",
+  "status": 0
+ },
+ "pipestatus": {
+  "stdout": "0 1 0\n",
+  "stderr": "",
+  "status": 0
+ },
+ "pipefail": {
+  "stdout": "1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "negacion": {
+  "stdout": "1\n0\n",
+  "stderr": "",
+  "status": 0
+ },
+ "and or": {
+  "stdout": "si\nalt\n",
+  "stderr": "",
+  "status": 0
+ },
+ "and or cadena": {
+  "stdout": "b\nd\n",
+  "stderr": "",
+  "status": 0
+ },
+ "grupo": {
+  "stdout": "a\nb\n",
+  "stderr": "",
+  "status": 0
+ },
+ "subshell": {
+  "stdout": "2\n1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "subshell cd": {
+  "stdout": "d\n0\n",
+  "stderr": "",
+  "status": 1
+ },
+ "punto y coma": {
+  "stdout": "a\nb\nc\n",
+  "stderr": "",
+  "status": 0
+ },
+ "cmd || exit": {
+  "stdout": "fallo\n",
+  "stderr": "",
+  "status": 3
+ },
+ "status de and": {
+  "stdout": "1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "if simple": {
+  "stdout": "si\n",
+  "stderr": "",
+  "status": 0
+ },
+ "if else": {
+  "stdout": "no\n",
+  "stderr": "",
+  "status": 0
+ },
+ "elif": {
+  "stdout": "dos\n",
+  "stderr": "",
+  "status": 0
+ },
+ "if comando": {
+  "stdout": "encontrado\n",
+  "stderr": "",
+  "status": 0
+ },
+ "test strings": {
+  "stdout": "0\n1\n0\n1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "test numeros": {
+  "stdout": "0\n1\n0\n1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "test archivos": {
+  "stdout": "f\nd\nnada\nvacio\n",
+  "stderr": "",
+  "status": 0
+ },
+ "test sin espacios": {
+  "stdout": "127\n",
+  "stderr": "script.sh: line 1: [1: command not found\n",
+  "status": 0
+ },
+ "test falta ]": {
+  "stdout": "2\n",
+  "stderr": "script.sh: line 1: [: missing `]'\n",
+  "status": 0
+ },
+ "test operador": {
+  "stdout": "2\n",
+  "stderr": "script.sh: line 1: [: abc: integer expression expected\n",
+  "status": 0
+ },
+ "test vacio sin comillas": {
+  "stdout": "2\n",
+  "stderr": "script.sh: line 1: [: =: unary operator expected\n",
+  "status": 0
+ },
+ "test demasiados": {
+  "stdout": "2\n",
+  "stderr": "script.sh: line 1: [: too many arguments\n",
+  "status": 0
+ },
+ "test -a -o": {
+  "stdout": "0\n0\n",
+  "stderr": "",
+  "status": 0
+ },
+ "test !": {
+  "stdout": "0\n",
+  "stderr": "",
+  "status": 0
+ },
+ "test un arg": {
+  "stdout": "0\n1\n1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "dobles corchetes": {
+  "stdout": "igual\nnonull\n",
+  "stderr": "",
+  "status": 0
+ },
+ "[[ patron": {
+  "stdout": "empieza\nliteral\n",
+  "stderr": "",
+  "status": 0
+ },
+ "[[ clase": {
+  "stdout": "sale q\nsale Q\nsale 0\n",
+  "stderr": "",
+  "status": 1
+ },
+ "[[ regex": {
+  "stdout": "num\nnonum\n",
+  "stderr": "",
+  "status": 0
+ },
+ "[[ rematch": {
+  "stdout": "suc1003.ff 1003 ff\n",
+  "stderr": "",
+  "status": 0
+ },
+ "[[ regex var": {
+  "stdout": "si\nliteral\n",
+  "stderr": "",
+  "status": 0
+ },
+ "[[ && ||": {
+  "stdout": "1\n0\n0\n",
+  "stderr": "",
+  "status": 0
+ },
+ "[[ < >": {
+  "stdout": "menor\nmayor\n",
+  "stderr": "",
+  "status": 0
+ },
+ "[[ aritmetica": {
+  "stdout": "gt\nexpr\n",
+  "stderr": "",
+  "status": 0
+ },
+ "[[ sin espacio": {
+  "stdout": "127\n",
+  "stderr": "script.sh: line 1: [[1: command not found\n",
+  "status": 0
+ },
+ "[[ -z sin comillas": {
+  "stdout": "vacio\n",
+  "stderr": "",
+  "status": 0
+ },
+ "[[ parens": {
+  "stdout": "ok\n",
+  "stderr": "",
+  "status": 0
+ },
+ "(( )) condicion": {
+  "stdout": "grande\ncinco\n",
+  "stderr": "",
+  "status": 0
+ },
+ "(( )) decimales": {
+  "stdout": "1\n",
+  "stderr": "script.sh: line 1: ((: 1.5 > 1 : syntax error: invalid arithmetic operator (error token is \".5 > 1 \")\n",
+  "status": 0
+ },
+ "case": {
+  "stdout": "A\nBC\notro\n",
+  "stderr": "",
+  "status": 0
+ },
+ "case patrones": {
+  "stdout": "amarillo\nazul\nazul\nrojo\n",
+  "stderr": "",
+  "status": 0
+ },
+ "case fallthrough": {
+  "stdout": "uno\ndos\n",
+  "stderr": "",
+  "status": 0
+ },
+ "case sin match": {
+  "stdout": "0\n",
+  "stderr": "",
+  "status": 0
+ },
+ "case comillas": {
+  "stdout": "comodin\n",
+  "stderr": "",
+  "status": 0
+ },
+ "case una linea": {
+  "stdout": "10.211.6.121\n",
+  "stderr": "",
+  "status": 0
+ },
+ "for lista": {
+  "stdout": "uno\ndos\ntres\n",
+  "stderr": "",
+  "status": 0
+ },
+ "for rango": {
+  "stdout": "n1\nn2\nn3\n",
+  "stderr": "",
+  "status": 0
+ },
+ "for c": {
+  "stdout": "0\n1\n2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "for c vacio": {
+  "stdout": "0\n1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "for glob": {
+  "stdout": "script: a.sh\nscript: b.sh\nscript: script.sh\n",
+  "stderr": "",
+  "status": 0
+ },
+ "for sin in": {
+  "stdout": "p\nq\n",
+  "stderr": "",
+  "status": 0
+ },
+ "for seq": {
+  "stdout": "1 2 3 \n",
+  "stderr": "",
+  "status": 0
+ },
+ "while": {
+  "stdout": "0\n1\n2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "until": {
+  "stdout": "0\n1\n2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "break continue": {
+  "stdout": "1\n3\n",
+  "stderr": "",
+  "status": 0
+ },
+ "break 2": {
+  "stdout": "1a\nfin\n",
+  "stderr": "",
+  "status": 0
+ },
+ "continue 2": {
+  "stdout": "fin\n",
+  "stderr": "",
+  "status": 0
+ },
+ "while :": {
+  "stdout": "3\n",
+  "stderr": "",
+  "status": 0
+ },
+ "while read": {
+  "stdout": "b-a\nd-c\n",
+  "stderr": "",
+  "status": 0
+ },
+ "while read ifs": {
+  "stdout": "Ana: Camisa\nLuis: Pantalon\n",
+  "stderr": "",
+  "status": 0
+ },
+ "while read archivo": {
+  "stdout": "[x]\n[y]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "while read ultima sin salto": {
+  "stdout": "a\nultima: b\n",
+  "stderr": "",
+  "status": 0
+ },
+ "while read ultima arreglo": {
+  "stdout": "a\nb\n",
+  "stderr": "",
+  "status": 0
+ },
+ "while vacias comentarios": {
+  "stdout": "real\n",
+  "stderr": "",
+  "status": 0
+ },
+ "loop salida redir": {
+  "stdout": "1\n2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "read basico": {
+  "stdout": "uno|dos tres\n",
+  "stderr": "",
+  "status": 0
+ },
+ "read ifs pipe": {
+  "stdout": "1 2 3|4\n",
+  "stderr": "",
+  "status": 0
+ },
+ "read basura _": {
+  "stdout": "[2026-01-01] [_]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "read sin _": {
+  "stdout": "[2026-01-01]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "read resto delimitador": {
+  "stdout": "[y|z|]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "read sin -r": {
+  "stdout": "atbc\n",
+  "stderr": "",
+  "status": 0
+ },
+ "read espacios": {
+  "stdout": "[con espacios]\n[   con espacios   ]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "read reply": {
+  "stdout": "hola mundo\n",
+  "stderr": "",
+  "status": 0
+ },
+ "read -a": {
+  "stdout": "3 b\n",
+  "stderr": "",
+  "status": 0
+ },
+ "read -a ifs": {
+  "stdout": "10 15 3 10 4\n",
+  "stderr": "",
+  "status": 0
+ },
+ "read eof": {
+  "stdout": "1 []\n",
+  "stderr": "",
+  "status": 0
+ },
+ "read -n": {
+  "stdout": "abc\n",
+  "stderr": "",
+  "status": 0
+ },
+ "read -d": {
+  "stdout": "uno\n",
+  "stderr": "",
+  "status": 0
+ },
+ "read -d vacio": {
+  "stdout": "[a\nb]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "read stdin": {
+  "stdout": "hola Angie\n",
+  "stderr": "",
+  "status": 0
+ },
+ "read varios stdin": {
+  "stdout": "dos uno\n",
+  "stderr": "",
+  "status": 0
+ },
+ "read ifs no se queda": {
+  "stdout": "0000000   [      \\t  \\n   ]  \\n\n",
+  "stderr": "",
+  "status": 0
+ },
+ "funcion": {
+  "stdout": "hola Ana\nhola Luis M\n",
+  "stderr": "",
+  "status": 0
+ },
+ "funcion keyword": {
+  "stdout": "kw\n",
+  "stderr": "",
+  "status": 0
+ },
+ "funcion args": {
+  "stdout": "3 a b c d\n",
+  "stderr": "",
+  "status": 0
+ },
+ "funcion return": {
+  "stdout": "3\n",
+  "stderr": "",
+  "status": 0
+ },
+ "funcion local": {
+  "stdout": "l\ng\n",
+  "stderr": "",
+  "status": 0
+ },
+ "funcion global": {
+  "stdout": "dentro\n",
+  "stderr": "",
+  "status": 0
+ },
+ "funcion dinamica": {
+  "stdout": "de_g\nglobal\n",
+  "stderr": "",
+  "status": 0
+ },
+ "funcion como condicion": {
+  "stdout": "1 impar\n2 par\n",
+  "stderr": "",
+  "status": 0
+ },
+ "funcion echo return": {
+  "stdout": "42\n",
+  "stderr": "",
+  "status": 0
+ },
+ "funcion recursiva": {
+  "stdout": "120\n",
+  "stderr": "",
+  "status": 0
+ },
+ "funcion dentro funcion": {
+  "stdout": "interna\n",
+  "stderr": "",
+  "status": 0
+ },
+ "funcion redir": {
+  "stdout": "dentro\n",
+  "stderr": "",
+  "status": 0
+ },
+ "funcion $0": {
+  "stdout": "script.sh f\n",
+  "stderr": "",
+  "status": 0
+ },
+ "funcion temp var": {
+  "stdout": "[temporal]\n[]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "local sin valor": {
+  "stdout": "1\n[]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "local -a": {
+  "stdout": "y\n",
+  "stderr": "",
+  "status": 0
+ },
+ "local split": {
+  "stdout": "[a  b]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "return sin num": {
+  "stdout": "1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "return fuera": {
+  "stdout": "2\n",
+  "stderr": "script.sh: line 1: return: can only `return' from a function or sourced script\n",
+  "status": 0
+ },
+ "unset -f": {
+  "stdout": "127\n",
+  "stderr": "",
+  "status": 0
+ },
+ "type funcion": {
+  "stdout": "function\nbuiltin\nkeyword\nfile\n",
+  "stderr": "",
+  "status": 0
+ },
+ "command salta funcion": {
+  "stdout": "falso\nreal\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arreglo": {
+  "stdout": "uno tres 3\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arreglo todo": {
+  "stdout": "<x>\n<y z>\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arreglo sin comillas": {
+  "stdout": "<x>\n<y>\n<z>\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arreglo +=": {
+  "stdout": "1 2 3 3\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arreglo indices": {
+  "stdout": "0 2 2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arreglo asignar idx": {
+  "stdout": "cero cinco 0 5\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arreglo negativo": {
+  "stdout": "3 2 3\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arreglo slice": {
+  "stdout": "b c\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arreglo $a": {
+  "stdout": "primero\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arreglo vacio": {
+  "stdout": "0\nfin\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arreglo opciones": {
+  "stdout": "<-t>\n<-o>\n<Connect Timeout=10>\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arreglo desde cmd": {
+  "stdout": "3\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arreglo largo elem": {
+  "stdout": "3 2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arreglo filas": {
+  "stdout": "2: 1|a 2|b\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arreglo declare -p": {
+  "stdout": "declare -a a=([0]=\"1\" [1]=\"2 3\")\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arreglo reemplazo": {
+  "stdout": "a b\n",
+  "stderr": "",
+  "status": 0
+ },
+ "arreglo en aritmetica": {
+  "stdout": "12\n",
+  "stderr": "",
+  "status": 0
+ },
+ "asociativo": {
+  "stdout": "1 2 2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "asociativo claves": {
+  "stdout": "a=1\nb=2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "asociativo copia": {
+  "stdout": "12\n",
+  "stderr": "",
+  "status": 0
+ },
+ "asociativo comparar": {
+  "stdout": "cambio\n",
+  "stderr": "",
+  "status": 0
+ },
+ "asociativo no existe": {
+  "stdout": "[]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "asociativo espacios": {
+  "stdout": "v v\n",
+  "stderr": "",
+  "status": 0
+ },
+ "asociativo unset": {
+  "stdout": "1 b\n",
+  "stderr": "",
+  "status": 0
+ },
+ "printf basico": {
+  "stdout": "suc1003 tiene 5 cajas\n",
+  "stderr": "",
+  "status": 0
+ },
+ "printf reutiliza": {
+  "stdout": "a=1\nb=2\nc=\n",
+  "stderr": "",
+  "status": 0
+ },
+ "printf anchos": {
+  "stdout": "[   ab][cd   ][00042][7   ]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "printf flotantes": {
+  "stdout": "3.14    2.500 1.000000 2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "printf hex": {
+  "stdout": "ff FF 10 0xff\n",
+  "stderr": "",
+  "status": 0
+ },
+ "printf %%": {
+  "stdout": "100%\n",
+  "stderr": "",
+  "status": 0
+ },
+ "printf sin args": {
+  "stdout": "[][0]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "printf invalido": {
+  "stdout": "0\n1\n",
+  "stderr": "script.sh: line 1: printf: abc: invalid number\n",
+  "status": 0
+ },
+ "printf -v": {
+  "stdout": "007\n",
+  "stderr": "",
+  "status": 0
+ },
+ "printf %b": {
+  "stdout": "a\tb\n",
+  "stderr": "",
+  "status": 0
+ },
+ "printf %q": {
+  "stdout": "a\\ b\nc\\'d\n",
+  "stderr": "",
+  "status": 0
+ },
+ "printf %c": {
+  "stdout": "h\n",
+  "stderr": "",
+  "status": 0
+ },
+ "printf char": {
+  "stdout": "65\n",
+  "stderr": "",
+  "status": 0
+ },
+ "printf precision str": {
+  "stdout": "abc\n",
+  "stderr": "",
+  "status": 0
+ },
+ "printf colores": {
+  "stdout": "0000000 033   [   3   2   m   v   e   r   d   e 033   [   0   m  \\n\n0000017\n",
+  "stderr": "",
+  "status": 0
+ },
+ "printf dinero": {
+  "stdout": "$1234.50\n",
+  "stderr": "",
+  "status": 0
+ },
+ "set -e": {
+  "stdout": "a\n",
+  "stderr": "",
+  "status": 1
+ },
+ "set -e if": {
+  "stdout": "sigue\nsigue2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "set -u": {
+  "stdout": "",
+  "stderr": "script.sh: line 1: nada: unbound variable\n",
+  "status": 1
+ },
+ "set -x": {
+  "stdout": "1 hola\nfin\n",
+  "stderr": "+ x=1\n+ echo '1 hola'\n+ set +x\n",
+  "status": 0
+ },
+ "comando no existe": {
+  "stdout": "127\n",
+  "stderr": "script.sh: line 1: noexiste: command not found\n",
+  "status": 0
+ },
+ "no ejecutable": {
+  "stdout": "126\nhi\n0\n",
+  "stderr": "script.sh: line 1: ./s.sh: Permission denied\n",
+  "status": 0
+ },
+ "bash script": {
+  "stdout": "desde script arg\n0\n",
+  "stderr": "",
+  "status": 0
+ },
+ "shebang": {
+  "stdout": "./s.sh 2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "script exit code": {
+  "stdout": "4\n",
+  "stderr": "",
+  "status": 0
+ },
+ "script no existe": {
+  "stdout": "127\n127\n",
+  "stderr": "script.sh: line 1: ./nada.sh: No such file or directory\nbash: nada.sh: No such file or directory\n",
+  "status": 0
+ },
+ "script vars no heredadas": {
+  "stdout": "[]\n",
+  "stderr": "",
+  "status": 0
+ },
+ "source": {
+  "stdout": "cargada\nfunc\nok\n",
+  "stderr": "",
+  "status": 0
+ },
+ "source no existe": {
+  "stdout": "fallo\n",
+  "stderr": "script.sh: line 1: ./nolib.sh: No such file or directory\n",
+  "status": 0
+ },
+ "eval": {
+  "stdout": "uno\ndos\n5\n",
+  "stderr": "",
+  "status": 0
+ },
+ "exit en subshell": {
+  "stdout": "5\nantes\n",
+  "stderr": "",
+  "status": 2
+ },
+ "exit valor grande": {
+  "stdout": "44\n",
+  "stderr": "",
+  "status": 0
+ },
+ "crlf comando": {
+  "stdout": "0000000   h   o   l   a  \\r  \\n\n",
+  "stderr": "",
+  "status": 0
+ },
+ "sintaxis fi": {
+  "stdout": "antes\n",
+  "stderr": "script.sh: line 2: syntax error near unexpected token `fi'\nscript.sh: line 2: `if true; then echo x; fi fi'\n",
+  "status": 2
+ },
+ "sintaxis done": {
+  "stdout": "a\n",
+  "stderr": "script.sh: line 2: syntax error near unexpected token `done'\nscript.sh: line 2: `done'\n",
+  "status": 2
+ },
+ "sintaxis eof": {
+  "stdout": "a\n",
+  "stderr": "script.sh: line 4: syntax error: unexpected end of file\n",
+  "status": 2
+ },
+ "sintaxis comilla": {
+  "stdout": "a\n",
+  "stderr": "script.sh: line 2: unexpected EOF while looking for matching `\"'\n",
+  "status": 2
+ },
+ "sintaxis then": {
+  "stdout": "",
+  "stderr": "script.sh: line 3: syntax error near unexpected token `fi'\nscript.sh: line 3: `fi'\n",
+  "status": 2
+ },
+ "trap exit": {
+  "stdout": "trabajo\nsaliendo\n",
+  "stderr": "",
+  "status": 0
+ },
+ "trap exit con exit": {
+  "stdout": "bye 3\n",
+  "stderr": "",
+  "status": 3
+ },
+ "trap -p": {
+  "stdout": "trap -- 'echo x' SIGINT\nfin\n",
+  "stderr": "",
+  "status": 0
+ },
+ "trap senal": {
+  "stdout": "atrapada\nsigue\n",
+  "stderr": "",
+  "status": 0
+ },
+ "trap ignorar": {
+  "stdout": "sobrevive\n",
+  "stderr": "",
+  "status": 0
+ },
+ "kill sin trap": {
+  "stdout": "codigo 143\n",
+  "stderr": "Terminated\n",
+  "status": 0
+ },
+ "trap funcion": {
+  "stdout": "hecho\nlimpiando\n",
+  "stderr": "",
+  "status": 0
+ },
+ "trap en subshell": {
+  "stdout": "hijo\nfin\npadre\n",
+  "stderr": "",
+  "status": 0
+ },
+ "codigos senal": {
+  "stdout": "130\n129\n",
+  "stderr": "script.sh: line 1:  4946 Hangup                  bash -c 'kill -HUP $$'\n",
+  "status": 0
+ },
+ "cat -n": {
+  "stdout": "     1\ta\n     2\tb\n",
+  "stderr": "",
+  "status": 0
+ },
+ "cat -A crlf": {
+  "stdout": "a^M$\nb$\n",
+  "stderr": "",
+  "status": 0
+ },
+ "head tail": {
+  "stdout": "1\n2\n3\n19\n20\n1\n2\n19\n20\n",
+  "stderr": "",
+  "status": 0
+ },
+ "wc": {
+  "stdout": " 2  3 13 f\n2 f\n3\n13\n",
+  "stderr": "",
+  "status": 0
+ },
+ "wc varios": {
+  "stdout": "1 x\n2 y\n3 total\n",
+  "stderr": "",
+  "status": 0
+ },
+ "grep opciones": {
+  "stdout": "Uno\nUNO tres\n2\n2:dos\ndos\n",
+  "stderr": "",
+  "status": 0
+ },
+ "grep -E": {
+  "stdout": "recepcion 1\nverificador 2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "grep -o": {
+  "stdout": "10.1.2.3\n10.4.5.6\n",
+  "stderr": "",
+  "status": 0
+ },
+ "grep -w": {
+  "stdout": "caja\n",
+  "stderr": "",
+  "status": 0
+ },
+ "grep -q": {
+  "stdout": "1\n0\n",
+  "stderr": "",
+  "status": 0
+ },
+ "grep posix": {
+  "stdout": "a b\n",
+  "stderr": "",
+  "status": 0
+ },
+ "grep anclas": {
+  "stdout": "x\n",
+  "stderr": "",
+  "status": 0
+ },
+ "grep no existe": {
+  "stdout": "2\n",
+  "stderr": "grep: /nada: No such file or directory\n",
+  "status": 0
+ },
+ "grep varios archivos": {
+  "stdout": "p:a\nq:a\n",
+  "stderr": "",
+  "status": 0
+ },
+ "grep -c .": {
+  "stdout": "2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "grep bre": {
+  "stdout": "aa\nx+y\n",
+  "stderr": "",
+  "status": 0
+ },
+ "cut": {
+  "stdout": "b\na|c\nb|c|d\nbcd\n",
+  "stderr": "",
+  "status": 0
+ },
+ "cut csv": {
+  "stdout": "s\n2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "sort": {
+  "stdout": "a\nb\nc\n9\n10\n100\n10\n100\n9\nb\na\n",
+  "stderr": "",
+  "status": 0
+ },
+ "sort -u": {
+  "stdout": "a\nb\n",
+  "stderr": "",
+  "status": 0
+ },
+ "sort ips": {
+  "stdout": "9.0.0.1\n10.1.2.4\n10.1.2.30\n10.1.10.5\n",
+  "stderr": "",
+  "status": 0
+ },
+ "sort -k": {
+  "stdout": "y 1\nz 2\nx 3\ny|1\nx|3\n",
+  "stderr": "",
+  "status": 0
+ },
+ "uniq": {
+  "stdout": "a\nb\na\n      2 a\n      1 b\na\n",
+  "stderr": "",
+  "status": 0
+ },
+ "tr": {
+  "stdout": "HOLA\na b c\nab\n0000000   x  \\n\n",
+  "stderr": "",
+  "status": 0
+ },
+ "tr clases": {
+  "stdout": "HOLA MUNDO\na b c\n",
+  "stderr": "",
+  "status": 0
+ },
+ "seq": {
+  "stdout": "1\n2\n3\n2\n3\n4\n0\n5\n10\n1,2,3\n08\n09\n10\n",
+  "stderr": "",
+  "status": 0
+ },
+ "rev nl": {
+  "stdout": "aloh\n     1\ta\n       \n     2\tb\n",
+  "stderr": "",
+  "status": 0
+ },
+ "paste": {
+  "stdout": "1\tx\n2\ty\n1|x\n2|y\n1,2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "tee": {
+  "stdout": "hola\nhola\n",
+  "stderr": "",
+  "status": 0
+ },
+ "basename dirname": {
+  "stdout": "a.sh\na\n/opt/ficticias/programs\n.\n/\n",
+  "stderr": "",
+  "status": 0
+ },
+ "mkdir errores": {
+  "stdout": "1\n0\n1\n",
+  "stderr": "mkdir: cannot create directory 'd': File exists\nmkdir: cannot create directory 'x/y': No such file or directory\n",
+  "status": 0
+ },
+ "rm errores": {
+  "stdout": "1\n1\n0\n0\n",
+  "stderr": "rm: cannot remove 'nada': No such file or directory\nrm: cannot remove 'd': Is a directory\n",
+  "status": 0
+ },
+ "rmdir": {
+  "stdout": "1\n0\n",
+  "stderr": "rmdir: failed to remove 'd': Directory not empty\n",
+  "status": 0
+ },
+ "cp mv": {
+  "stdout": "a\nc\nscript.sh\n1\n1\n",
+  "stderr": "cp: cannot stat 'nada': No such file or directory\ncp: -r not specified; omitting directory 'd'\n",
+  "status": 0
+ },
+ "mv a carpeta": {
+  "stdout": "f\n1\n",
+  "stderr": "mv: cannot stat 'nada': No such file or directory\n",
+  "status": 0
+ },
+ "cd errores": {
+  "stdout": "1\n1\n1\n",
+  "stderr": "script.sh: line 1: cd: /noexiste: No such file or directory\nscript.sh: line 1: cd: f: Not a directory\nscript.sh: line 1: cd: too many arguments\n",
+  "status": 0
+ },
+ "cd -": {
+  "stdout": "0\n",
+  "stderr": "",
+  "status": 1
+ },
+ "ls archivos": {
+  "stdout": "a\nb\nc\nd\nscript.sh\na\nb\nc\nd\nscript.sh\n2\n",
+  "stderr": "ls: cannot access 'nada': No such file or directory\n",
+  "status": 0
+ },
+ "ls -a": {
+  "stdout": ".\n..\n.h\nscript.sh\nv\n.h\nscript.sh\nv\n",
+  "stderr": "",
+  "status": 0
+ },
+ "touch varios": {
+  "stdout": "4\n",
+  "stderr": "",
+  "status": 0
+ },
+ "chmod": {
+  "stdout": "x\nnox\n1\n",
+  "stderr": "chmod: invalid mode: 'abc'\nTry 'chmod --help' for more information.\n",
+  "status": 0
+ },
+ "find": {
+  "stdout": "d/a.sh\nd/e/b.sh\nd\nd/e\n",
+  "stderr": "",
+  "status": 0
+ },
+ "xargs": {
+  "stdout": "a b c\na b\nc d\n",
+  "stderr": "",
+  "status": 0
+ },
+ "expr": {
+  "stdout": "7\n3\n10\n",
+  "stderr": "",
+  "status": 0
+ },
+ "true false": {
+  "stdout": "0\n1\n0\n",
+  "stderr": "",
+  "status": 0
+ },
+ "type": {
+  "stdout": "echo is a shell builtin\ncd is a shell builtin\nif is a shell keyword\n",
+  "stderr": "",
+  "status": 0
+ },
+ "which": {
+  "stdout": "/usr/bin/ls\n/usr/bin/cat\n1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "date formato": {
+  "stdout": "1970-01-01_00:00:00\n1970-01-02\n",
+  "stderr": "",
+  "status": 0
+ },
+ "printf hora fija": {
+  "stdout": "1970\n",
+  "stderr": "",
+  "status": 0
+ },
+ "sleep": {
+  "stdout": "dormido\n1\n",
+  "stderr": "sleep: invalid time interval 'abc'\nTry 'sleep --help' for more information.\n",
+  "status": 0
+ },
+ "getopts": {
+  "stdout": "a \nb valor\nx\n",
+  "stderr": "",
+  "status": 0
+ },
+ "mapfile": {
+  "stdout": "2 b\n",
+  "stderr": "",
+  "status": 0
+ },
+ "declare -p": {
+  "stdout": "declare -i n=\"3\"\ndeclare -- x=\"a b\"\n",
+  "stderr": "",
+  "status": 0
+ },
+ "nameref": {
+  "stdout": "valor X\n",
+  "stderr": "",
+  "status": 0
+ },
+ "printf -v nombre": {
+  "stdout": "hola!\n",
+  "stderr": "",
+  "status": 0
+ },
+ "dinero": {
+  "stdout": "$1234.50\n",
+  "stderr": "",
+  "status": 0
+ },
+ "awk compara decimales": {
+  "stdout": "texto\nentero\n",
+  "stderr": "",
+  "status": 0
+ },
+ "seconds": {
+  "stdout": "0\n",
+  "stderr": "",
+  "status": 0
+ },
+ "lineno": {
+  "stdout": "1\n2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "random seed": {
+  "stdout": "igual\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A cat -n archivo": {
+  "stdout": "     1\t10.15.3.10|Servidor\n     2\t# comentario\n     3\t\n     4\t10.15.3.21|Caja 1\n     5\t10.15.3.40|Recepcion\n     6\t10.15.3.41|Verificador\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A head -n 2": {
+  "stdout": "10.15.3.10|Servidor\n# comentario\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A head -2": {
+  "stdout": "10.15.3.10|Servidor\n# comentario\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A tail -n 1": {
+  "stdout": "10.15.3.41|Verificador\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A tail -n +3": {
+  "stdout": "\n10.15.3.21|Caja 1\n10.15.3.40|Recepcion\n10.15.3.41|Verificador\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A wc -l": {
+  "stdout": "6 equipos.txt\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A wc -l stdin": {
+  "stdout": "6\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A wc sin opciones": {
+  "stdout": " 6  7 96 equipos.txt\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A wc -w -c": {
+  "stdout": " 7 96 equipos.txt\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A grep simple": {
+  "stdout": "10.15.3.21|Caja 1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A grep -i": {
+  "stdout": "10.15.3.21|Caja 1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A grep -v comentarios": {
+  "stdout": "10.15.3.10|Servidor\n\n10.15.3.21|Caja 1\n10.15.3.40|Recepcion\n10.15.3.41|Verificador\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A grep -c": {
+  "stdout": "4\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A grep -n": {
+  "stdout": "5:10.15.3.40|Recepcion\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A grep -E alternativa": {
+  "stdout": "10.15.3.40|Recepcion\n10.15.3.41|Verificador\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A grep no encuentra": {
+  "stdout": "1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A grep archivo inexistente": {
+  "stdout": "2\n",
+  "stderr": "grep: nada.txt: No such file or directory\n",
+  "status": 0
+ },
+ "A grep vacias": {
+  "stdout": "4\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A grep varios archivos": {
+  "stdout": "equipos.txt:1\notro.txt:1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A grep -l": {
+  "stdout": "equipos.txt\notro.txt\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A grep -o": {
+  "stdout": "10.0.0.5\n10.0.0.8\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A grep -w": {
+  "stdout": "caja\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A redir >": {
+  "stdout": "dos\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A redir >>": {
+  "stdout": "uno\ndos\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A redir 2>": {
+  "stdout": "ls: cannot access 'nada': No such file or directory\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A redir 2>/dev/null": {
+  "stdout": "2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A redir 2>&1 pipe": {
+  "stdout": "1\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A redir &>": {
+  "stdout": "out\nls: cannot access 'nada': No such file or directory\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A redir orden": {
+  "stdout": "LS: CANNOT ACCESS 'NADA': NO SUCH FILE OR DIRECTORY\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A tuberia sort uniq": {
+  "stdout": "      3 b\n      2 a\n      1 c\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A tuberia head": {
+  "stdout": "1\n2\n3\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A tuberia tail": {
+  "stdout": "99\n100\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A tee": {
+  "stdout": "HOLA\nhola\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A tee -a": {
+  "stdout": "uno\ndos\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A cut campos": {
+  "stdout": "Servidor\nCaja 1\nRecepcion\nVerificador\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A sort -t -k": {
+  "stdout": "1|a\n2|b\n3|c\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A mkdir -p y ls": {
+  "stdout": "b\nc\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A mkdir existe": {
+  "stdout": "1\n",
+  "stderr": "mkdir: cannot create directory 'x': File exists\n",
+  "status": 0
+ },
+ "A rmdir no vacio": {
+  "stdout": "1\n",
+  "stderr": "rmdir: failed to remove 'a': Directory not empty\n",
+  "status": 0
+ },
+ "A rm -r": {
+  "stdout": "script.sh\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A rm inexistente": {
+  "stdout": "1\n0\n",
+  "stderr": "rm: cannot remove 'nada': No such file or directory\n",
+  "status": 0
+ },
+ "A rm carpeta sin -r": {
+  "stdout": "1\n",
+  "stderr": "rm: cannot remove 'd': Is a directory\n",
+  "status": 0
+ },
+ "A mv renombrar": {
+  "stdout": "b.txt\nscript.sh\nx\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A mv a carpeta": {
+  "stdout": "f\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A cp -r": {
+  "stdout": "x\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A cd y pwd": {
+  "stdout": "b\na\nb\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A cd inexistente": {
+  "stdout": "1\n",
+  "stderr": "script.sh: line 1: cd: nada: No such file or directory\n",
+  "status": 0
+ },
+ "A cd archivo": {
+  "stdout": "1\n",
+  "stderr": "script.sh: line 1: cd: f: Not a directory\n",
+  "status": 0
+ },
+ "A ls -l permisos": {
+  "stdout": "-rw-r-----\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A ls -d */": {
+  "stdout": "a/\nb/\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A ls -F": {
+  "stdout": "d/\nf\nscript.sh\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A comando no existe": {
+  "stdout": "127\n",
+  "stderr": "script.sh: line 1: comandoquenoexiste: command not found\n",
+  "status": 0
+ },
+ "A opcion invalida ls": {
+  "stdout": "2\n",
+  "stderr": "ls: invalid option -- 'z'\nTry 'ls --help' for more information.\n",
+  "status": 0
+ },
+ "A echo variables": {
+  "stdout": "Hola Angie\nHola $nombre\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A echo sin comillas": {
+  "stdout": "hola mundo con  espacios\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A rutas relativas": {
+  "stdout": "z\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A wc -l varios": {
+  "stdout": "2 a\n1 b\n3 total\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A head varios": {
+  "stdout": "==> a <==\na\n\n==> b <==\nc\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A cat varios": {
+  "stdout": "1\n2\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A sort -u": {
+  "stdout": "a\nb\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A tr minusculas": {
+  "stdout": "LAS PALMAS\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A cat -A crlf": {
+  "stdout": "hola^M$\n",
+  "stderr": "",
+  "status": 0
+ },
+ "A touch y ls -1": {
+  "stdout": "a\nb\n",
+  "stderr": "",
+  "status": 0
+ }
+}
