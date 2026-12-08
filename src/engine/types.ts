@@ -75,6 +75,10 @@ export interface Ejercicio {
   solucionEditor?: SolucionEditor;
   /** Etiqueta corta del tipo para la interfaz (opcional). */
   titulo?: string;
+  /** Habilidades que practica (para la fuerza y «Practicar»). Si falta, se toma de la lección. */
+  habilidades?: string[];
+  /** 1 (fácil) a 5 (difícil). Si falta, se calcula por tipo. */
+  dificultad?: 1 | 2 | 3 | 4 | 5;
 }
 
 export interface Leccion {
@@ -84,6 +88,8 @@ export interface Leccion {
   introduce: string[];
   ejercicios: Ejercicio[];
   examen?: boolean;
+  /** Habilidad que trabaja la lección (por defecto, su id). */
+  habilidad?: string;
 }
 
 export interface Unidad {

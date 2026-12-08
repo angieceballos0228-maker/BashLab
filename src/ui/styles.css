@@ -1285,3 +1285,29 @@ input:focus {
 .fix-linea { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; font-weight: 600; }
 .fix-linea input { font-size: 1rem; padding: 10px 12px; border: 2px solid var(--linea); border-radius: 12px; background: #fff; color: inherit; }
 .fix-linea input:focus { outline: none; border-color: var(--ambar); }
+
+/* ---------------------------------------------------------------- Fase 2: fuerza, libreta */
+.aviso-debil { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--coral-fondo); color: var(--tinta); }
+.fuerza { display: inline-flex; gap: 3px; align-items: flex-end; height: 18px; flex: none; }
+.fuerza i { width: 7px; border-radius: 2px; background: var(--linea); }
+.fuerza i:nth-child(1) { height: 6px; }
+.fuerza i:nth-child(2) { height: 10px; }
+.fuerza i:nth-child(3) { height: 14px; }
+.fuerza i:nth-child(4) { height: 18px; }
+.fuerza.f1 i.on, .fuerza.f2 i.on { background: var(--coral); }
+.fuerza.f3 i.on { background: var(--ambar); }
+.fuerza.f4 i.on { background: var(--ok); }
+.hab-grupo h3 { font-size: 1rem; margin: 16px 0 6px; }
+.habs { list-style: none; margin: 0; padding: 0; }
+.habs li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--linea); }
+.habs li:last-child { border-bottom: 0; }
+.libreta { display: flex; flex-direction: column; gap: 16px; }
+.libreta-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.libreta-head h1 { margin: 0; }
+.buscador { flex: 1 1 260px; max-width: 420px; font-size: 16px; padding: 12px 14px; border: 2px solid var(--linea); border-radius: 12px; background: var(--tarjeta); color: inherit; }
+.buscador:focus { outline: none; border-color: var(--teal); }
+.libreta-grupo h2 { font-size: 1.15rem; margin: 8px 0; }
+.libreta-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+.entrada h3 { margin: 0; font-size: 1.05rem; }
+.entrada small { display: block; margin-bottom: 6px; }
+.vacio { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }

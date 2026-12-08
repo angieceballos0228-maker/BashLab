@@ -7,13 +7,12 @@ import { explicarError, erroresDePrincipiante, avisos, type Nota } from '../engi
 import type { Machine } from '../shell/interpreter';
 import { nodoAJson, jsonANodo } from '../vfs/serialize';
 import type { CommandRecord } from '../term/terminal';
-
-const KEY = 'conchita-shell-lab-v1';
+import { labGuardado, guardarLab } from '../engine/nube';
 
 function cargarMundo(): Machine {
   const m = createDeltasim();
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = labGuardado();
     if (raw) {
       const home = jsonANodo(JSON.parse(raw));
       m.vfs.lookup('/home').children!.set('angie', home);
@@ -26,7 +25,7 @@ function cargarMundo(): Machine {
 
 function guardarMundo(m: Machine) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(nodoAJson(m.vfs.lookup('/home/angie'))));
+    guardarLab(JSON.stringify(nodoAJson(m.vfs.lookup('/home/angie'))));
   } catch {
     /* sin almacenamiento */
   }
@@ -79,11 +78,7 @@ export function Lab({ fontSize, onComando }: { fontSize: number; onComando: () =
               <button
                 class="btn peligro"
                 onClick={() => {
-                  try {
-                    localStorage.removeItem(KEY);
-                  } catch {
-                    /* nada */
-                  }
+                  guardarLab(null);
                   setConfirmar(false);
                   setNotas([]);
                   setRk(rk + 1);

@@ -7,6 +7,16 @@ export interface ProgresoLeccion {
   veces: number;
 }
 
+/** Memoria de una habilidad (para la fuerza que baja con el tiempo). */
+export interface EstadoHabilidad {
+  ok: number;
+  total: number;
+  /** Aciertos seguidos (0..6): cuanto más alto, más tarda en debilitarse. */
+  nivel: number;
+  /** Última vez que se practicó (ms). */
+  ultimo: number;
+}
+
 export interface Ajustes {
   fontSize: number;
   sinVidas: boolean;
@@ -31,6 +41,13 @@ export interface Progreso {
   ajustes: Ajustes;
   comandosLab: number;
   creado: number;
+  habilidades: Record<string, EstadoHabilidad>;
+  /** Ejercicios calificados en total. */
+  hechos: { ok: number; total: number };
+  /** Segundos de estudio por día. */
+  tiempoPorDia: Record<string, number>;
+  /** Última vez que cambió (para fusionar con la copia de la nube). */
+  actualizado: number;
 }
 
 export const VIDAS_MAX = 5;
@@ -59,6 +76,10 @@ export function nuevoProgreso(): Progreso {
     ajustes: { fontSize: 15, sinVidas: false, movimientoReducido: false, meta: 20, altoContraste: false },
     comandosLab: 0,
     creado: Date.now(),
+    habilidades: {},
+    hechos: { ok: 0, total: 0 },
+    tiempoPorDia: {},
+    actualizado: 0,
   };
 }
 
@@ -88,6 +109,10 @@ export function validarImportado(o: any): Progreso {
   if (typeof p.xp !== 'number' || typeof p.lecciones !== 'object') throw new Error('El progreso está incompleto.');
   if (!Array.isArray(p.errores)) p.errores = [];
   if (!Array.isArray(p.logros)) p.logros = [];
+  if (!p.habilidades || typeof p.habilidades !== 'object') p.habilidades = {};
+  if (!p.hechos || typeof p.hechos.total !== 'number') p.hechos = { ok: 0, total: 0 };
+  if (!p.tiempoPorDia || typeof p.tiempoPorDia !== 'object') p.tiempoPorDia = {};
+  if (typeof p.actualizado !== 'number') p.actualizado = 0;
   return p;
 }
 
@@ -170,6 +195,9 @@ export const LOGROS: Record<string, { titulo: string; desc: string }> = {
   xp_500: { titulo: '500 XP', desc: 'Juntaste 500 puntos de experiencia.' },
   lab_50: { titulo: 'Exploradora', desc: '50 comandos en el Laboratorio.' },
   repaso: { titulo: 'Aprender del error', desc: 'Corregiste todos tus errores pendientes.' },
+  primer_script: { titulo: 'Primer script', desc: 'Escribiste un script que pasó todas las pruebas.' },
+  practica: { titulo: 'A fortalecer', desc: 'Terminaste una sesión de «Practicar».' },
+  cien: { titulo: '100 ejercicios', desc: 'Hiciste 100 ejercicios.' },
 };
 
 export function revisarLogros(p: Progreso): { p: Progreso; nuevos: string[] } {
@@ -187,6 +215,109 @@ export function revisarLogros(p: Progreso): { p: Progreso; nuevos: string[] } {
   dar('lab_50', p.comandosLab >= 50);
   dar('unidad', Object.keys(p.lecciones).some((k) => k.endsWith('-examen') && p.lecciones[k].completada));
   dar('primer_comando', p.comandosLab > 0 || lecs.length > 0);
+  dar('cien', (p.hechos?.total ?? 0) >= 100);
   if (!nuevos.length) return { p, nuevos };
   return { p: { ...p, logros: [...p.logros, ...nuevos] }, nuevos };
+}
+
+
+// ---------------------------------------------------------------- habilidades
+
+const DIA_MS = 24 * 60 * 60 * 1000;
+
+/** Días que tarda una habilidad en perder la mitad de su fuerza. */
+export function semivida(nivel: number): number {
+  return 2 ** Math.min(6, Math.max(0, nivel)); // 1, 2, 4 … 64 días
+}
+
+/** Fuerza de 0 a 1: baja con el tiempo y con los errores. */
+export function fuerza(h: EstadoHabilidad | undefined, ahora = Date.now()): number {
+  if (!h || !h.total) return 0;
+  const dias = Math.max(0, (ahora - h.ultimo) / DIA_MS);
+  const retencion = 0.5 ** (dias / semivida(h.nivel));
+  const precision = (h.ok + 1) / (h.total + 2);
+  return Math.max(0, Math.min(1, retencion * (0.4 + 0.6 * precision) + (h.nivel >= 3 ? 0.05 : 0)));
+}
+
+/** Fuerza en 0..4 barras (como en la interfaz). */
+export function barras(f: number): number {
+  return f <= 0 ? 0 : f < 0.35 ? 1 : f < 0.6 ? 2 : f < 0.85 ? 3 : 4;
+}
+
+export const UMBRAL_DEBIL = 0.6;
+
+/** Registra el resultado de varios ejercicios en sus habilidades y en el total. */
+export function registrarResultados(p: Progreso, res: { habilidades: string[]; ok: boolean }[], ahora = Date.now()): Progreso {
+  const habilidades = { ...p.habilidades };
+  let ok = 0;
+  for (const r of res) {
+    if (r.ok) ok++;
+    for (const id of r.habilidades) {
+      const h = habilidades[id] ?? { ok: 0, total: 0, nivel: 0, ultimo: ahora };
+      habilidades[id] = {
+        ok: h.ok + (r.ok ? 1 : 0),
+        total: h.total + 1,
+        nivel: r.ok ? Math.min(6, h.nivel + (ahora - h.ultimo > DIA_MS / 2 || h.total === 0 ? 1 : 0.34)) : Math.max(0, h.nivel - 2),
+        ultimo: ahora,
+      };
+    }
+  }
+  return { ...p, habilidades, hechos: { ok: p.hechos.ok + ok, total: p.hechos.total + res.length } };
+}
+
+export function sumarTiempo(p: Progreso, segundos: number, dia = hoy()): Progreso {
+  return { ...p, tiempoPorDia: { ...p.tiempoPorDia, [dia]: (p.tiempoPorDia[dia] ?? 0) + Math.max(0, Math.round(segundos)) } };
+}
+
+/** Recuperar una vida (por terminar una práctica). */
+export function ganarVida(p: Progreso): Progreso {
+  const q = actualizarVidas(p);
+  if (q.vidas >= VIDAS_MAX) return q;
+  const vidas = q.vidas + 1;
+  return { ...q, vidas, vidasTs: vidas >= VIDAS_MAX ? Date.now() : q.vidasTs };
+}
+
+// ---------------------------------------------------------------- fusionar copias
+
+function maxPorClave(a: Record<string, number>, b: Record<string, number>): Record<string, number> {
+  const r = { ...a };
+  for (const [k, v] of Object.entries(b)) r[k] = Math.max(r[k] ?? 0, v);
+  return r;
+}
+
+/**
+ * Junta dos copias del progreso (este navegador y la nube) sin perder avances:
+ * lecciones, cofres y logros se suman; XP y rachas toman el máximo;
+ * lo demás (vidas, ajustes, errores) viene de la copia más reciente.
+ */
+export function fusionar(a: Progreso, b: Progreso): Progreso {
+  const [nuevo, viejo] = (a.actualizado ?? 0) >= (b.actualizado ?? 0) ? [a, b] : [b, a];
+  const lecciones: Record<string, ProgresoLeccion> = { ...viejo.lecciones };
+  for (const [k, l] of Object.entries(nuevo.lecciones)) {
+    const o = lecciones[k];
+    lecciones[k] = o
+      ? { completada: o.completada || l.completada, estrellas: Math.max(o.estrellas, l.estrellas), mejor: Math.max(o.mejor, l.mejor), veces: Math.max(o.veces, l.veces) }
+      : l;
+  }
+  const habilidades = { ...viejo.habilidades };
+  for (const [k, h] of Object.entries(nuevo.habilidades)) if (!habilidades[k] || habilidades[k].ultimo <= h.ultimo) habilidades[k] = h;
+  const ultimoDia = nuevo.ultimoDia >= viejo.ultimoDia ? nuevo.ultimoDia : viejo.ultimoDia;
+  const racha = nuevo.ultimoDia === viejo.ultimoDia ? Math.max(nuevo.racha, viejo.racha) : nuevo.ultimoDia > viejo.ultimoDia ? nuevo.racha : viejo.racha;
+  return {
+    ...nuevo,
+    xp: Math.max(a.xp, b.xp),
+    racha,
+    ultimoDia,
+    mejorRacha: Math.max(a.mejorRacha, b.mejorRacha),
+    xpPorDia: maxPorClave(a.xpPorDia, b.xpPorDia),
+    tiempoPorDia: maxPorClave(a.tiempoPorDia ?? {}, b.tiempoPorDia ?? {}),
+    lecciones,
+    cofres: { ...viejo.cofres, ...nuevo.cofres },
+    logros: [...new Set([...viejo.logros, ...nuevo.logros])],
+    habilidades,
+    hechos: a.hechos.total >= b.hechos.total ? a.hechos : b.hechos,
+    comandosLab: Math.max(a.comandosLab, b.comandosLab),
+    creado: Math.min(a.creado, b.creado),
+    actualizado: Math.max(a.actualizado ?? 0, b.actualizado ?? 0),
+  };
 }

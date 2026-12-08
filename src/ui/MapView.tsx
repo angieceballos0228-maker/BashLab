@@ -11,11 +11,14 @@ interface Props {
   onAbrir: (u: Unidad, l: Leccion) => void;
   onCofre: (id: string) => void;
   onRepaso: () => void;
+  onPracticar: () => void;
+  debiles: number;
 }
 
 const OFFS = [0, 60, 90, 60, 0, -60, -90, -60];
 
-export function MapView({ p, onAbrir, onCofre, onRepaso }: Props) {
+export function MapView({ p, onAbrir, onCofre, onRepaso, onPracticar, debiles }: Props) {
+  const algoHecho = Object.values(p.lecciones).some((l) => l.completada);
   const sig = siguienteLeccion(p);
   return (
     <div class="mapa">
@@ -33,7 +36,17 @@ export function MapView({ p, onAbrir, onCofre, onRepaso }: Props) {
             <button class="btn sec" onClick={onRepaso} disabled={p.errores.length === 0} title={p.errores.length ? '' : 'No tienes errores pendientes'}>
               🔁 Repasar errores ({p.errores.length})
             </button>
+            {algoHecho && (
+              <button class="btn sec" onClick={onPracticar}>
+                💪 Practicar
+              </button>
+            )}
           </div>
+          {debiles > 0 && (
+            <p class="aviso-debil">
+              {debiles === 1 ? '1 habilidad se está debilitando.' : `${debiles} habilidades se están debilitando.`} Usa <b>Practicar</b> para refrescarlas (y recuperar una vida).
+            </p>
+          )}
         </div>
       </section>
       {SECCIONES.map((s) => (

@@ -1,22 +1,42 @@
 // Perfil, estadísticas, logros, exportar/importar y ajustes.
 import { useState } from 'preact/hooks';
-import { LOGROS, exportar, validarImportado, xpHoy, rachaVigente, hoy, type Progreso, type Ajustes } from '../engine/progress';
-import { todasLasLecciones, totalEjercicios } from '../content';
+import { LOGROS, exportar, validarImportado, xpHoy, rachaVigente, hoy, barras, type Progreso, type Ajustes } from '../engine/progress';
+import { todasLasLecciones, totalEjercicios, SECCIONES } from '../content';
+import { habilidadesAprendidas } from '../engine/practica';
+import type { EstadoNube } from '../engine/nube';
 import { Conchita } from './Mascot';
 
-export function Perfil({ p, onImportar, onReiniciar }: { p: Progreso; onImportar: (p: Progreso) => void; onReiniciar: () => void }) {
+export function Fuerza({ f }: { f: number }) {
+  const n = barras(f);
+  return (
+    <span class={`fuerza f${n}`} role="img" aria-label={`Fuerza ${n} de 4`} title={`Fuerza ${Math.round(f * 100)}%`}>
+      {[1, 2, 3, 4].map((i) => (
+        <i key={i} class={i <= n ? 'on' : ''} />
+      ))}
+    </span>
+  );
+}
+
+function duracion(seg: number): string {
+  const m = Math.round(seg / 60);
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
+}
+
+export function Perfil({ p, nube, onImportar, onReiniciar }: { p: Progreso; nube: EstadoNube; onImportar: (p: Progreso) => void; onReiniciar: () => void }) {
   const [texto, setTexto] = useState('');
   const [msg, setMsg] = useState('');
   const [confirmar, setConfirmar] = useState(false);
   const lecs = todasLasLecciones();
   const hechas = lecs.filter((l) => p.lecciones[l.id]?.completada).length;
-  const precision = (() => {
-    const v = Object.values(p.lecciones);
-    return v.length ? Math.round(v.reduce((a, b) => a + b.mejor, 0) / v.length) : 0;
-  })();
-  const dias = Array.from({ length: 7 }, (_, i) => {
+  const precision = p.hechos.total ? Math.round((p.hechos.ok / p.hechos.total) * 100) : 0;
+  const tiempo = Object.values(p.tiempoPorDia).reduce((a, b) => a + b, 0);
+  const fuerzas = habilidadesAprendidas(p);
+  const porUnidad = SECCIONES.flatMap((s) => s.unidades)
+    .map((u) => ({ u, hs: fuerzas.filter((x) => x.h.unidad === u.id).sort((a, b) => a.h.leccion.localeCompare(b.h.leccion, 'es', { numeric: true })) }))
+    .filter((x) => x.hs.length);
+  const dias = Array.from({ length: 14 }, (_, i) => {
     const d = new Date();
-    d.setDate(d.getDate() - (6 - i));
+    d.setDate(d.getDate() - (13 - i));
     const k = hoy(d);
     return { k, xp: p.xpPorDia[k] ?? 0, n: ['D', 'L', 'M', 'M', 'J', 'V', 'S'][d.getDay()] };
   });
@@ -66,8 +86,16 @@ export function Perfil({ p, onImportar, onReiniciar }: { p: Progreso; onImportar
           <span>Lecciones</span>
         </div>
         <div class="stat">
-          <b>{precision}%</b>
-          <span>Precisión promedio</span>
+          <b>{p.hechos.total}</b>
+          <span>Ejercicios hechos</span>
+        </div>
+        <div class="stat">
+          <b>{p.hechos.total ? `${precision}%` : '—'}</b>
+          <span>Precisión</span>
+        </div>
+        <div class="stat">
+          <b>{duracion(tiempo)}</b>
+          <span>Tiempo estudiando</span>
         </div>
         <div class="stat">
           <b>{p.comandosLab}</b>
@@ -79,7 +107,7 @@ export function Perfil({ p, onImportar, onReiniciar }: { p: Progreso; onImportar
         </div>
       </section>
       <section class="tarjeta">
-        <h2>Últimos 7 días</h2>
+        <h2>XP de los últimos 14 días</h2>
         <div class="barras" role="img" aria-label={`XP por día: ${dias.map((d) => d.xp).join(', ')}`}>
           {dias.map((d) => (
             <div key={d.k} class="barra-dia">
@@ -92,6 +120,33 @@ export function Perfil({ p, onImportar, onReiniciar }: { p: Progreso; onImportar
           </div>
         </div>
         <p class="muted">Hoy llevas {xpHoy(p)} de {p.ajustes.meta} XP.</p>
+      </section>
+      <section class="tarjeta">
+        <h2>Fuerza por habilidad</h2>
+        {porUnidad.length === 0 ? (
+          <p class="muted">Aquí verás qué tan fresca está cada habilidad cuando termines tu primera lección.</p>
+        ) : (
+          <>
+            <p class="muted">La fuerza baja con el tiempo y con los errores. Las de 1 o 2 barras entran en «Practicar».</p>
+            {porUnidad.map(({ u, hs }) => (
+              <div key={u.id} class="hab-grupo">
+                <h3>{u.titulo}</h3>
+                <ul class="habs">
+                  {hs.map(({ h, f }) => {
+                    const e = p.habilidades[h.id];
+                    return (
+                      <li key={h.id}>
+                        <span>{h.nombre}</span>
+                        <small class="muted">{e?.total ? `${Math.round((e.ok / e.total) * 100)}% de ${e.total}` : 'sin practicar'}</small>
+                        <Fuerza f={f} />
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </>
+        )}
       </section>
       <section class="tarjeta">
         <h2>Logros</h2>
@@ -109,7 +164,16 @@ export function Perfil({ p, onImportar, onReiniciar }: { p: Progreso; onImportar
       </section>
       <section class="tarjeta">
         <h2>Guardar o pasar tu progreso</h2>
-        <p class="muted">Tu progreso se guarda en este navegador. Para llevarlo a otra computadora, cópialo y pégalo allá.</p>
+        <p class={nube === 'nube' ? 'exito' : 'muted'} role="status">
+          {nube === 'nube'
+            ? '☁️ Tu progreso se guarda en tu cuenta: lo verás igual en cualquier aparato donde abras Conchita Shell desde claude.ai.'
+            : nube === 'conectando'
+              ? '⏳ Conectando con tu cuenta…'
+              : nube === 'error'
+                ? '⚠️ No se pudo conectar con tu cuenta. Tu progreso sigue guardado en este navegador; se volverá a intentar solo.'
+                : '💾 Tu progreso se guarda solo en este navegador. Para llevarlo a otro lado, cópialo y pégalo allá.'}
+        </p>
+        <p class="muted">También puedes guardar una copia de respaldo:</p>
         <div class="fila">
           <button class="btn sec" onClick={copiar}>
             📋 Copiar progreso

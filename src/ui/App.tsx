@@ -1,5 +1,5 @@
 // Aplicación principal: navegación, progreso y pantallas.
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Leccion, Unidad } from '../engine/types';
 import {
   cargar,
@@ -15,20 +15,28 @@ import {
   msParaVida,
   xpHoy,
   rachaVigente,
+  registrarResultados,
+  sumarTiempo,
+  ganarVida,
+  fusionar,
+  validarImportado,
   LOGROS,
   VIDAS_MAX,
   type Progreso,
 } from '../engine/progress';
 import { COFRE_XP } from '../engine/path';
-import { buscarEjercicio } from '../content';
+import { buscarEjercicio, HABILIDADES } from '../content';
+import { sesionPractica, habilidadesDebiles } from '../engine/practica';
+import { nube, marcarLabSincronizado, type EstadoNube } from '../engine/nube';
+import { LibretaView } from './Libreta';
 import { MapView } from './MapView';
 import { LessonPlayer, type ResultadoLeccion } from './Lesson';
 import { Lab } from './Lab';
 import { Perfil, AjustesView } from './Profile';
 import { Conchita } from './Mascot';
 
-type Ruta = 'mapa' | 'lab' | 'perfil' | 'ajustes';
-const RUTAS: Ruta[] = ['mapa', 'lab', 'perfil', 'ajustes'];
+type Ruta = 'mapa' | 'lab' | 'libreta' | 'perfil' | 'ajustes';
+const RUTAS: Ruta[] = ['mapa', 'lab', 'libreta', 'perfil', 'ajustes'];
 
 function rutaDeHash(): Ruta {
   const h = location.hash.replace('#', '') as Ruta;
@@ -39,6 +47,8 @@ interface Activa {
   u?: Unidad;
   l: Leccion;
   practica?: boolean;
+  /** Sesión de «Practicar» (devuelve una vida al terminar). */
+  fortalecer?: boolean;
 }
 
 interface Resumen {
@@ -48,6 +58,8 @@ interface Resumen {
   aprobado: boolean;
   logros: string[];
   metaCumplida: boolean;
+  habilidades: string[];
+  vidaGanada: boolean;
 }
 
 export function App() {
@@ -57,10 +69,54 @@ export function App() {
   const [resumen, setResumen] = useState<Resumen | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
   const [, tick] = useState(0);
+  const [estadoNube, setEstadoNube] = useState<EstadoNube>('local');
+  const nubeLista = useRef(false); // ya se leyó la copia de la nube
+  const desdeNube = useRef(false);
 
   useEffect(() => {
-    guardar(p);
+    const q = desdeNube.current ? p : { ...p, actualizado: Date.now() };
+    desdeNube.current = false;
+    guardar(q);
+    if (nubeLista.current) void nube().then((n) => n?.escribir('progreso', JSON.stringify(q), q.actualizado));
   }, [p]);
+
+  // Guardado en la cuenta (solo cuando la app corre en claude.ai).
+  useEffect(() => {
+    let vivo = true;
+    const sincronizar = async () => {
+      const n = await nube();
+      if (!n || !vivo) return;
+      if (!nubeLista.current) setEstadoNube('conectando');
+      try {
+        const [rp, rl] = await Promise.all([n.leer('progreso'), n.leer('lab')]);
+        if (!vivo) return;
+        if (rp) {
+          const remoto = validarImportado(JSON.parse(rp.json));
+          setP((local) => {
+            const f = actualizarVidas(fusionar(local, remoto));
+            desdeNube.current = f.actualizado === remoto.actualizado && JSON.stringify(f) === JSON.stringify(remoto);
+            return f;
+          });
+        }
+        marcarLabSincronizado(rl);
+        const primera = !nubeLista.current;
+        nubeLista.current = true;
+        setEstadoNube('nube');
+        if (primera && !rp) setP((x) => ({ ...x })); // sube la copia local
+      } catch {
+        if (vivo) setEstadoNube(nubeLista.current ? 'nube' : 'error');
+      }
+    };
+    void sincronizar();
+    const vis = () => document.visibilityState === 'visible' && void sincronizar();
+    document.addEventListener('visibilitychange', vis);
+    const reintento = setInterval(() => !nubeLista.current && void sincronizar(), 60000);
+    return () => {
+      vivo = false;
+      document.removeEventListener('visibilitychange', vis);
+      clearInterval(reintento);
+    };
+  }, []);
   useEffect(() => {
     const h = () => {
       setRuta(rutaDeHash());
@@ -108,6 +164,16 @@ export function App() {
     setActiva({ l: { id: 'repaso', titulo: 'Repaso de errores', introduce: [], ejercicios: ejs }, practica: true });
   };
 
+  const practicar = () => {
+    const s = sesionPractica(p);
+    if (!s.ejercicios.length) {
+      setAviso('Termina tu primera lección para poder practicar.');
+      return;
+    }
+    const titulo = 'Practicar: ' + s.habilidades.map((h) => h.nombre).join(' · ');
+    setActiva({ l: { id: 'practica', titulo, introduce: [], ejercicios: s.ejercicios }, practica: true, fortalecer: true });
+  };
+
   const terminar = (r: ResultadoLeccion) => {
     if (!activa) return;
     const l = activa.l;
@@ -116,7 +182,23 @@ export function App() {
     let xp = r.xp + (aprobado ? 5 : 0) + (r.fallados.length === 0 && r.total > 0 ? 5 : 0);
     if (l.examen && aprobado) xp += 10;
     const antesMeta = xpHoy(p) >= p.ajustes.meta;
-    let q = sumarXP(p, xp);
+    let q = sumarTiempo(sumarXP(p, xp), r.segundos);
+    // Fuerza por habilidad: un ejercicio fallado cuenta como error aunque luego se acierte.
+    const res = [...new Set([...r.acertados, ...r.fallados])]
+      .map((id) => ({ e: buscarEjercicio(id)?.ej, ok: !r.fallados.includes(id) }))
+      .filter((x) => x.e && x.e.tipo !== 'concepto')
+      .map((x) => ({ habilidades: x.e!.habilidades ?? [], ok: x.ok }));
+    q = registrarResultados(q, res);
+    const reforzadas = [...new Set(res.filter((x) => x.ok).flatMap((x) => x.habilidades))].map((h) => HABILIDADES.get(h)?.nombre).filter((x): x is string => !!x);
+    const scriptOk = r.acertados.some((id) => !r.fallados.includes(id) && buscarEjercicio(id)?.ej.tipo === 'escribir_script');
+    if (scriptOk && !q.logros.includes('primer_script')) q = { ...q, logros: [...q.logros, 'primer_script'] };
+    let vidaGanada = false;
+    if (activa.fortalecer && r.total > 0) {
+      const antes = actualizarVidas(q).vidas;
+      q = ganarVida(q);
+      vidaGanada = q.vidas > antes;
+      if (!q.logros.includes('practica')) q = { ...q, logros: [...q.logros, 'practica'] };
+    }
     if (activa.practica) {
       for (const id of r.acertados) if (!r.fallados.includes(id)) q = quitarError(q, id);
       if (p.errores.length && !q.errores.length && !q.logros.includes('repaso')) q = { ...q, logros: [...q.logros, 'repaso'] };
@@ -130,7 +212,8 @@ export function App() {
     }
     const { p: q2, nuevos } = revisarLogros(q);
     setP(q2);
-    setResumen({ r, xp, l, aprobado, logros: nuevos, metaCumplida: !antesMeta && xpHoy(q2) >= q2.ajustes.meta });
+    const extra = [scriptOk && !p.logros.includes('primer_script') ? 'primer_script' : '', activa.fortalecer && !p.logros.includes('practica') ? 'practica' : ''].filter(Boolean);
+    setResumen({ r, xp, l, aprobado, logros: [...extra, ...nuevos], metaCumplida: !antesMeta && xpHoy(q2) >= q2.ajustes.meta, habilidades: reforzadas, vidaGanada });
     setActiva(null);
   };
 
@@ -189,6 +272,7 @@ export function App() {
             [
               ['mapa', '🗺️', 'Aprender'],
               ['lab', '🧪', 'Laboratorio'],
+              ['libreta', '📓', 'Libreta'],
               ['perfil', '🐢', 'Perfil'],
               ['ajustes', '⚙️', 'Ajustes'],
             ] as [Ruta, string, string][]
@@ -232,22 +316,34 @@ export function App() {
                 🏅 Logro nuevo: <b>{LOGROS[k]?.titulo}</b> — {LOGROS[k]?.desc}
               </p>
             ))}
+            {resumen.habilidades.length > 0 && (
+              <p class="muted">
+                💪 Reforzaste: <b>{resumen.habilidades.slice(0, 5).join(', ')}</b>
+                {resumen.habilidades.length > 5 ? ` y ${resumen.habilidades.length - 5} más` : ''}
+              </p>
+            )}
+            {resumen.vidaGanada && <p class="exito">❤ Recuperaste una vida por practicar.</p>}
             {resumen.r.fallados.length > 0 && <p class="muted">Los ejercicios que fallaste quedan en «Repasar errores».</p>}
             <button class="btn grande" onClick={() => setResumen(null)} autoFocus>
               Continuar
             </button>
           </div>
         ) : ruta === 'mapa' ? (
-          <MapView p={p} onAbrir={abrir} onCofre={cofre} onRepaso={repaso} />
+          <MapView p={p} onAbrir={abrir} onCofre={cofre} onRepaso={repaso} onPracticar={practicar} debiles={habilidadesDebiles(p).length} />
         ) : ruta === 'lab' ? (
           <Lab fontSize={p.ajustes.fontSize} onComando={() => setP((x) => revisarLogros({ ...x, comandosLab: x.comandosLab + 1 }).p)} />
+        ) : ruta === 'libreta' ? (
+          <LibretaView p={p} />
         ) : ruta === 'perfil' ? (
-          <Perfil p={p} onImportar={(np) => setP(actualizarVidas(np))} onReiniciar={() => setP(nuevoProgreso())} />
+          <Perfil p={p} nube={estadoNube} onImportar={(np) => setP(actualizarVidas(np))} onReiniciar={() => setP(nuevoProgreso())} />
         ) : (
           <AjustesView a={p.ajustes} onCambio={(a) => setP({ ...p, ajustes: a })} />
         )}
       </main>
-      <footer class="pie">Conchita Shell · simulador educativo. Todo (empresa, servidores, IPs, personas) es ficticio. Funciona sin conexión.</footer>
+      <footer class="pie">
+        Conchita Shell · simulador educativo. Todo (empresa, servidores, IPs, personas) es ficticio. Funciona sin conexión.{' '}
+        {estadoNube === 'nube' ? '☁️ Progreso guardado en tu cuenta.' : '💾 Progreso guardado en este navegador.'}
+      </footer>
     </div>
   );
 }
