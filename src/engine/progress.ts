@@ -104,7 +104,7 @@ export function guardar(p: Progreso) {
 /** Acepta un objeto importado y lo completa con valores por defecto. */
 export function validarImportado(o: any): Progreso {
   const base = nuevoProgreso();
-  if (!o || typeof o !== 'object' || o.version !== 1) throw new Error('El archivo no parece un progreso de Conchita Shell.');
+  if (!o || typeof o !== 'object' || o.version !== 1) throw new Error('El archivo no parece un progreso de BashLab.');
   const p: Progreso = { ...base, ...o, ajustes: { ...base.ajustes, ...(o.ajustes ?? {}) } };
   if (typeof p.xp !== 'number' || typeof p.lecciones !== 'object') throw new Error('El progreso está incompleto.');
   if (!Array.isArray(p.errores)) p.errores = [];

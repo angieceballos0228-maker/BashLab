@@ -1,6 +1,6 @@
-# Conchita Shell 🐢
+# BashLab 🐢
 
-App para aprender **Bash desde cero**, por lecciones cortas, con una terminal simulada en el navegador.
+App para aprender **Bash desde cero** con lecciones cortas y una terminal simulada en el navegador. Te acompaña Conchita, una tortuga cuya concha es una terminal (en inglés, *shell* = concha).
 Todo pasa en un servidor ficticio, **deltasim**, de la empresa ficticia *Farmacias Ficticias*.
 Funciona sin internet y no necesita servidor: es un solo archivo HTML.
 

@@ -1,6 +1,6 @@
 # Diferencias con Bash real
 
-El intérprete de Conchita Shell busca portarse igual que **bash 5.2**.
+El intérprete de BashLab busca portarse igual que **bash 5.2**.
 Las pruebas doradas (`tests/golden/`) corren 440 casos en bash real y comparan la salida: 437 son iguales.
 Estas son las diferencias conocidas.
 

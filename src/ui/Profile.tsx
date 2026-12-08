@@ -166,7 +166,7 @@ export function Perfil({ p, nube, onImportar, onReiniciar }: { p: Progreso; nube
         <h2>Guardar o pasar tu progreso</h2>
         <p class={nube === 'nube' ? 'exito' : 'muted'} role="status">
           {nube === 'nube'
-            ? '☁️ Tu progreso se guarda en tu cuenta: lo verás igual en cualquier aparato donde abras Conchita Shell desde claude.ai.'
+            ? '☁️ Tu progreso se guarda en tu cuenta: lo verás igual en cualquier aparato donde abras BashLab desde claude.ai.'
             : nube === 'conectando'
               ? '⏳ Conectando con tu cuenta…'
               : nube === 'error'

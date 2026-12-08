@@ -104,7 +104,7 @@ export function manText(name: string): string | null {
   const d = D[name];
   if (!d) return null;
   const B = (s: string) => `\x1b[1m${s}\x1b[0m`;
-  let s = `${B(name.toUpperCase())}(1)                Manual de Conchita Shell                ${B(name.toUpperCase())}(1)\n\n`;
+  let s = `${B(name.toUpperCase())}(1)                     Manual de BashLab                   ${B(name.toUpperCase())}(1)\n\n`;
   s += `${B('NOMBRE')}\n       ${d.nombre}\n\n${B('SINOPSIS')}\n       ${d.sinopsis}\n\n${B('DESCRIPCIÓN')}\n       ${d.desc}\n`;
   if (d.opc?.length) {
     s += `\n${B('OPCIONES MÁS USADAS')}\n`;
@@ -133,7 +133,7 @@ export function helpText(name: string): string | null {
 }
 
 export const HELP_LIST =
-  'GNU bash, versión 5.2.21(1)-release (simulada por Conchita Shell)\n' +
+  'GNU bash, versión 5.2.21(1)-release (simulada por BashLab)\n' +
   'Estos comandos son internos del shell. Escribe `help nombre` para saber más.\n' +
   'Para los demás comandos usa `man nombre`.\n\n' +
   Object.entries(D)

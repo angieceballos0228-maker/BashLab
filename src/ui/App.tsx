@@ -247,10 +247,10 @@ export function App() {
   return (
     <div class="app">
       <header class="top">
-        <a class="marca" href="#mapa" onClick={() => ir('mapa')} aria-label="Conchita Shell, inicio">
+        <a class="marca" href="#mapa" onClick={() => ir('mapa')} aria-label="BashLab, inicio">
           <Conchita size={44} />
           <span>
-            Conchita <b>Shell</b>
+            Bash<b>Lab</b>
           </span>
         </a>
         <div class="stats-top">
@@ -341,7 +341,7 @@ export function App() {
         )}
       </main>
       <footer class="pie">
-        Conchita Shell · simulador educativo. Todo (empresa, servidores, IPs, personas) es ficticio. Funciona sin conexión.{' '}
+        BashLab · simulador educativo. Todo (empresa, servidores, IPs, personas) es ficticio. Funciona sin conexión.{' '}
         {estadoNube === 'nube' ? '☁️ Progreso guardado en tu cuenta.' : '💾 Progreso guardado en este navegador.'}
       </footer>
     </div>
