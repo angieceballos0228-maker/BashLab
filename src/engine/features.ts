@@ -135,7 +135,9 @@ function walkCmd(c: Command, f: Set<string>) {
       const name = c.words[0];
       if (name && name.parts.every((p) => p.k === 'lit' || p.k === 'sq' || p.k === 'dq')) {
         const n = name.text.replace(/['"]/g, '');
-        f.add('cmd:' + n);
+        // ./script.sh o scripts/x.sh: se ejecuta un archivo por su ruta
+        if (n.includes('/')) f.add('ruta');
+        else f.add('cmd:' + n);
         if (n === '[' || n === 'test') f.add('test');
         for (const w of c.words.slice(1)) {
           const t = w.text;
@@ -214,6 +216,7 @@ function walkCmd(c: Command, f: Set<string>) {
 export function featureName(k: string): string {
   const M: Record<string, string> = {
     pipe: 'una tubería (|)',
+    ruta: 'ejecutar un script por su ruta (./script.sh)',
     'redir:>': 'la redirección >',
     'redir:>>': 'la redirección >>',
     'redir:<': 'la redirección <',

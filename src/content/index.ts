@@ -7,6 +7,11 @@ import { U2 } from './a/u2';
 import { U3 } from './a/u3';
 import { U4 } from './a/u4';
 import { U5 } from './a/u5';
+import { U6 } from './b/u6';
+import { U7 } from './b/u7';
+import { U8 } from './b/u8';
+import { U9 } from './b/u9';
+import { U10 } from './b/u10';
 
 export const SECCIONES: Seccion[] = [
   {
@@ -15,11 +20,16 @@ export const SECCIONES: Seccion[] = [
     descripcion: 'Moverte, crear, leer, buscar y conectar comandos.',
     unidades: [U0, U1, U2, U3, U4, U5],
   },
+  {
+    id: 'B',
+    titulo: 'Sección B · Tus primeros scripts',
+    descripcion: 'Guardar comandos en archivos, variables, comillas, cuentas y argumentos.',
+    unidades: [U6, U7, U8, U9, U10],
+  },
 ];
 
 /** Secciones que vienen en fases posteriores (se muestran bloqueadas en el mapa). */
 export const PROXIMAS: { id: string; titulo: string; descripcion: string }[] = [
-  { id: 'B', titulo: 'Sección B · Tus primeros scripts', descripcion: 'Tu primer script, variables, comillas, cuentas, read y argumentos.' },
   { id: 'C', titulo: 'Sección C · Decisiones y repeticiones', descripcion: 'Códigos de salida, if, case, for, while y leer archivos línea por línea.' },
   { id: 'D', titulo: 'Sección D · Organizar tu código', descripcion: 'Funciones, arreglos, asociativos, expansiones, source y librerías.' },
   { id: 'E', titulo: 'Sección E · Procesar texto como experta', descripcion: 'Expresiones regulares, cut/sort/uniq, awk, sed y tablas con printf.' },

@@ -76,6 +76,8 @@ export async function aplicarChecks(checks: Check[], m: Machine, ctx: { salida: 
         if (c.contenido !== undefined && normaliza(n.content ?? '') !== normaliza(c.contenido))
           return { ok: false, motivo: `${corto} no tiene el contenido esperado.`, salida: n.content ?? '', esperado: c.contenido };
         if (c.contiene !== undefined && !(n.content ?? '').includes(c.contiene)) return { ok: false, motivo: `${corto} debería contener «${c.contiene}».` };
+        if (c.ejecutable !== undefined && (modeString(n)[3] === 'x') !== c.ejecutable)
+          return { ok: false, motivo: c.ejecutable ? `${corto} todavía no tiene permiso de ejecución (chmod +x).` : `${corto} no debería ser ejecutable.` };
         if (c.modo !== undefined && modeString(n).slice(1) !== c.modo) return { ok: false, motivo: `Los permisos de ${corto} deberían ser ${c.modo}.` };
         break;
       }

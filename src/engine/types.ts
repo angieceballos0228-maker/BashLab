@@ -17,7 +17,7 @@ export type TipoEjercicio =
 
 /** Comprobación del estado de la terminal o del mundo al terminar una tarea. */
 export type Check =
-  | { t: 'archivo'; ruta: string; existe?: boolean; contenido?: string; contiene?: string; dir?: boolean; modo?: string }
+  | { t: 'archivo'; ruta: string; existe?: boolean; contenido?: string; contiene?: string; dir?: boolean; modo?: string; ejecutable?: boolean }
   | { t: 'salida'; contiene?: string; igual?: string; regex?: string }
   | { t: 'cwd'; ruta: string }
   | { t: 'usa'; feature: string }

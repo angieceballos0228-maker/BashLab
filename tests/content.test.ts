@@ -128,8 +128,8 @@ describe('cada solución de referencia pasa su validador', () => {
 });
 
 describe('no se usan conceptos que aún no se enseñan', () => {
+  const conocidos = new Set<string>(); // se acumula de una sección a la siguiente
   for (const s of SECCIONES) {
-    const conocidos = new Set<string>();
     for (const u of s.unidades) {
       for (const l of u.lecciones) {
         for (const f of l.introduce) conocidos.add(f);

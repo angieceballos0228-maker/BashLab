@@ -1,0 +1,166 @@
+// Sección B · Unidad 10: Pedir datos y argumentos
+import { concepto, om, vf, qi, comp, ord, err, trad, mem, emp, tarea, script, leer, leccion, salida, usa } from '../dsl';
+import type { Unidad } from '../../engine/types';
+
+export const U10: Unidad = {
+  id: 'u10',
+  seccion: 'B',
+  titulo: 'Pedir datos y argumentos',
+  descripcion: 'Scripts que preguntan cosas o reciben datos al ejecutarlos.',
+  yaEntiendes: {
+    titulo: 'Ya entiendes esto (de los scripts reales)',
+    codigo: 'INTERVALO=4\nMAX_SESION=3600\ndestino="$usr@suc$suc.ff"\necho "Duración: $(( dur / 60 ))m$(( dur % 60 ))s"',
+    explicacion:
+      'Las dos primeras líneas son ajustes en MAYÚSCULAS: cada cuántos segundos revisar y el máximo de una sesión. `destino` arma la dirección de la sucursal pegando dos variables dentro de comillas dobles (por ejemplo root@suc1003.ff). La última muestra una duración en minutos y segundos con división entera y residuo. ¡Son líneas copiadas de los scripts de soporte!',
+  },
+  lecciones: [
+    leccion('u10-l1', 'Preguntar con read', ['cmd:read'], [
+      concepto(
+        'read: leer lo que escribe la persona',
+        '`read variable` espera a que alguien escriba una línea y presione Enter, y la guarda en la variable.\n\nCon `-p` muestras una pregunta en la misma línea:\n\n`read -p "¿Sucursal? " suc`\n`echo "Revisando $suc"`',
+        { codigo: 'read -p "¿Tu nombre? " nombre\necho "Hola, $nombre"' },
+      ),
+      script(
+        'Escribe un script que pregunte `¿Sucursal? ` con read -p, guarde la respuesta en `suc` e imprima `Revisando sucursal XXXX` (con el número que escribieron).',
+        '#!/bin/bash\nread -p "¿Sucursal? " suc\necho "Revisando sucursal $suc"\n',
+        'Al probarlo se escribe 1003 por ti. Así de fácil un script se vuelve interactivo.',
+        { archivoScript: 'pregunta.sh', debeUsar: ['cmd:read', 'opt:read:-p'], casos: [{ stdin: '1003\n' }, { stdin: '1010\n' }] },
+      ),
+      om('¿Qué hace `-p` en `read -p "Nombre: " n`?', ['Guarda una contraseña', 'Muestra el texto como pregunta', 'Lee un número', 'Imprime n'], 1, 'p = prompt (la pregunta).'),
+      vf('`read` sin -p también funciona; solo que no muestra pregunta.', true, 'Puedes hacer echo antes, o usar -p para que todo quede en una línea.'),
+      leer('read -p "¿Cuántas cajas? " n\necho "Revisaré $n cajas"', 'Si la persona escribe 4, ¿qué imprime al final?', ['Revisaré n cajas', 'Revisaré 4 cajas', 'Revisaré $n cajas', '¿Cuántas cajas? 4'], 1, 'n guardó 4.'),
+      err('¿Qué línea está mal?', 'read -p "¿Sucursal? " $suc\necho "Sucursal: $suc"', 1, 'A read se le da el nombre de la variable, sin $ (igual que al asignar).', { correccion: ['read -p "¿Sucursal? " suc'] }),
+      comp('Completa para guardar la respuesta en ip.', 'read -p "IP: " ___', ['ip'], ['ip', '$ip', '"ip"', '${ip}'], 'El nombre, sin $.'),
+      script(
+        'Escribe un script que pregunte `Segundos: ` y responda la duración en formato `XmYs` (por ejemplo, con 135 → `2m15s`).',
+        '#!/bin/bash\nread -p "Segundos: " dur\necho "$((dur / 60))m$((dur % 60))s"\n',
+        'read + lo que aprendiste de cuentas.',
+        { archivoScript: 'duracion.sh', debeUsar: ['cmd:read', 'arith'], casos: [{ stdin: '135\n' }, { stdin: '3600\n' }, { stdin: '59\n' }] },
+      ),
+      emp('Une.', [['read n', 'Espera una respuesta'], ['-p', 'Muestra la pregunta'], ['$n', 'Usa la respuesta'], ['Enter', 'Termina la respuesta']], 'Las piezas de read.'),
+      ord('Ordena el script.', ['#!/bin/bash', 'read -p "¿Usuario? " usr', 'read -p "¿Sucursal? " suc', 'echo "$usr@suc$suc.ff"'], 'Primero se pregunta, luego se usa.'),
+      vf('Un script con read se detiene hasta que alguien responde.', true, 'Por eso los scripts automáticos (que nadie vigila) usan argumentos en lugar de read.'),
+    ]),
+    leccion('u10-l2', 'read -r y varias variables', [], [
+      concepto(
+        'read -r',
+        'Sin `-r`, read trata la `\\` como especial y la borra. Con `-r` guarda **exactamente** lo que se escribió.\n\nRegla práctica: **usa siempre `read -r`** (a menos que sepas por qué no).',
+      ),
+      script(
+        'Escribe un script que lea una ruta de Windows con `read -r` y la imprima tal cual. (Al probarlo se escribe C:\\Temp\\reportes.)',
+        '#!/bin/bash\nread -r -p "Ruta: " ruta\necho "$ruta"\n',
+        'Con -r las barras invertidas se conservan.',
+        { archivoScript: 'ruta.sh', debeUsar: ['opt:read:-r'], casos: [{ stdin: 'C:\\Temp\\reportes\n' }] },
+      ),
+      concepto(
+        'Varias variables',
+        'Si le das varios nombres, read reparte las palabras: la primera a la primera variable, la segunda a la segunda… y **todo lo que sobra va a la última**.\n\n`read -r suc nombre` con la entrada `1003 Las Palmas` → suc=1003, nombre=«Las Palmas».',
+      ),
+      script(
+        'Escribe un script que lea con `read -r suc nombre` una línea como `1003 Las Palmas` e imprima `Nombre: Las Palmas (1003)`.',
+        '#!/bin/bash\nread -r suc nombre\necho "Nombre: $nombre ($suc)"\n',
+        'La última variable se queda con el resto de la línea, espacios incluidos.',
+        { archivoScript: 'partes.sh', debeUsar: ['cmd:read'], casos: [{ stdin: '1003 Las Palmas\n' }, { stdin: '1009 Rio Azul\n' }] },
+      ),
+      leer('read -r a b', 'Si se escribe `uno dos tres`, ¿qué guarda b?', ['dos', 'dos tres', 'tres', 'uno dos tres'], 1, 'Lo que sobra va a la última variable.'),
+      leer('read -r a b c', 'Si se escribe solo `uno`, ¿qué guarda c?', ['uno', 'Nada (vacío)', 'Da error', 'c'], 1, 'Si faltan palabras, las últimas variables quedan vacías.'),
+      vf('`read -r x` guarda la línea completa en x, con espacios.', true, 'Con una sola variable se guarda toda la línea (sin espacios al principio ni al final).'),
+      om('¿Qué opción recomienda la buena práctica usar siempre con read?', ['-p', '-r', '-n', '-s'], 1, '-r evita sorpresas con las \\.'),
+      comp('Completa para leer dos datos en una línea.', 'read -r ___ ___\necho "$usr en $suc"', [['usr'], ['suc']], ['usr', 'suc', '$usr', '$suc'], 'Dos nombres, sin $.'),
+      emp('Une.', [['read -r', 'Conserva las \\'], ['read a b', 'Reparte en dos'], ['read -p "x"', 'Con pregunta'], ['read x', 'Toda la línea en x']], 'Formas de read.'),
+      script(
+        'Escribe un script que pregunte `Usuario y sucursal: ` (una sola línea, con read -r -p y dos variables) e imprima la dirección `usuario@sucNNNN.ff`.',
+        '#!/bin/bash\nread -r -p "Usuario y sucursal: " usr suc\necho "$usr@suc$suc.ff"\n',
+        'Así se arma el destino de una conexión.',
+        { archivoScript: 'destino.sh', debeUsar: ['cmd:read'], casos: [{ stdin: 'root 1003\n' }, { stdin: 'informix 1007\n' }] },
+      ),
+    ]),
+    leccion('u10-l3', 'Argumentos: $1, $2 y $0', ['posicional'], [
+      concepto(
+        'Datos al ejecutar',
+        'En vez de preguntar, el script puede recibir datos **al ejecutarlo**:\n\n`bash revisa.sh 1003 root`\n\nAdentro, el primer argumento es `$1`, el segundo `$2`, y así. `$0` es el nombre del script.',
+        { codigo: '#!/bin/bash\necho "Script: $0"\necho "Sucursal: $1"\necho "Usuario: $2"' },
+      ),
+      script(
+        'Escribe un script que reciba una sucursal como primer argumento e imprima `Revisando la sucursal XXXX`.',
+        '#!/bin/bash\necho "Revisando la sucursal $1"\n',
+        'Al probarlo se ejecuta con 1003 (y luego con 1007).',
+        { archivoScript: 'revisa.sh', debeUsar: ['posicional'], casos: [{ args: ['1003'] }, { args: ['1007'] }] },
+      ),
+      leer('#!/bin/bash\necho "$2 y $1"', 'Si lo ejecutas con `bash s.sh uno dos`, ¿qué imprime?', ['uno y dos', 'dos y uno', '$2 y $1', 's.sh y uno'], 1, '$1 = uno, $2 = dos.'),
+      vf('Si el script usa $3 y solo le diste dos argumentos, da error.', false, '$3 simplemente vale vacío.'),
+      om('En `bash conecta.sh root 1003`, ¿qué vale $0?', ['bash', 'conecta.sh', 'root', '1003'], 1, '$0 es el nombre con el que se llamó al script.'),
+      concepto('Argumentos con espacios', 'Para mandar un argumento con espacios, la persona lo pone entre comillas:\n\n`bash busca.sh "Las Palmas"`\n\nY adentro tú usas `"$1"` con comillas, para que no se parta.'),
+      script(
+        'Escribe un script que busque en sucursales.txt el nombre que llegue como primer argumento (puede tener espacios).',
+        '#!/bin/bash\ngrep "$1" sucursales.txt\n',
+        'Sin comillas, «Las Palmas» se partiría y grep buscaría en un archivo llamado Palmas.',
+        { archivoScript: 'busca.sh', debeUsar: ['posicional', 'dq'], casos: [{ args: ['Las Palmas'] }, { args: ['Rio Azul'] }, { args: ['Centro'] }] },
+      ),
+      emp('Une (para `bash x.sh ana 1003 caja`).', [['$0', 'x.sh'], ['$1', 'ana'], ['$2', '1003'], ['$3', 'caja']], 'Cada número es una posición.'),
+      err('Angie corre `bash saluda.sh Angie`. ¿Qué línea no muestra su nombre?', '#!/bin/bash\necho "Hola $1"\necho "Bienvenida $0"', 3, '$0 es el nombre del script (saluda.sh); el primer argumento es $1.', { correccion: ['echo "Bienvenida $1"'] }),
+      comp('Completa para usar el segundo argumento.', 'echo "Usuario: ___"', [['$2', '${2}']], ['$2', '$1', '2', '$#'], 'Posición 2.'),
+      script(
+        'Escribe un script que reciba usuario y sucursal (en ese orden) e imprima `usuario@sucNNNN.ff`.',
+        '#!/bin/bash\necho "$1@suc$2.ff"\n',
+        'Como en los scripts reales, pero con argumentos.',
+        { archivoScript: 'destino.sh', debeUsar: ['posicional'], casos: [{ args: ['root', '1003'] }, { args: ['informix', '1010'] }] },
+      ),
+    ]),
+    leccion('u10-l4', '$#, $@ y shift', ['cmd:shift'], [
+      concepto(
+        'Cuántos y cuáles',
+        '• `$#` es **cuántos** argumentos llegaron.\n• `"$@"` son **todos** los argumentos, cada uno por separado (con comillas, respeta los que tienen espacios).',
+        { codigo: '#!/bin/bash\necho "Me diste $# argumentos: $@"' },
+      ),
+      script(
+        'Escribe un script que diga cuántos argumentos recibió así: `Recibí N argumentos`.',
+        '#!/bin/bash\necho "Recibí $# argumentos"\n',
+        '$# es el contador.',
+        { archivoScript: 'cuenta.sh', debeUsar: ['posicional'], casos: [{ args: ['a', 'b', 'c'] }, { args: [] }, { args: ['Las Palmas', 'Centro'] }] },
+      ),
+      leer('echo $#', 'Si ejecutas `bash s.sh "Las Palmas" Centro`, ¿qué imprime?', ['3', '2', '1', 'Las Palmas Centro'], 1, 'Las comillas hacen que «Las Palmas» sea un solo argumento.'),
+      concepto(
+        'shift: recorrer los argumentos',
+        '`shift` **quita el primer argumento** y recorre los demás: el que era `$2` pasa a ser `$1`, y `$#` baja en uno.\n\nSe usa cuando el primer argumento es especial (por ejemplo, la sucursal) y el resto es una lista.',
+        { codigo: '#!/bin/bash\nsuc=$1\nshift\necho "Sucursal $suc, equipos: $@"' },
+      ),
+      leer('#!/bin/bash\nsuc=$1\nshift\necho "$suc: $1 $#"', '¿Qué imprime con `bash s.sh 1003 caja1 caja2`?', ['1003: 1003 3', '1003: caja1 2', 'caja1: caja2 1', '1003: caja1 3'], 1, 'Después de shift, $1 es caja1 y quedan 2.'),
+      script(
+        'Escribe un script que guarde el primer argumento como sucursal, haga shift e imprima `Sucursal XXXX: N equipos`.',
+        '#!/bin/bash\nsuc=$1\nshift\necho "Sucursal $suc: $# equipos"\n',
+        'Después de shift, $# ya no cuenta la sucursal.',
+        { archivoScript: 'equipos.sh', debeUsar: ['cmd:shift', 'posicional'], casos: [{ args: ['1003', 'caja1', 'caja2', 'recepcion'] }, { args: ['1007'] }] },
+      ),
+      vf('`"$@"` con comillas mantiene juntos los argumentos que tienen espacios.', true, 'Por eso se escribe casi siempre con comillas.'),
+      emp('Une.', [['$#', 'Cuántos argumentos'], ['"$@"', 'Todos, uno por uno'], ['shift', 'Quita el primero'], ['$0', 'Nombre del script']], 'Variables especiales.'),
+      om('Después de `shift`, ¿qué pasa con $#?', ['Sube 1', 'Baja 1', 'Se queda igual', 'Vale 0'], 1, 'Hay un argumento menos.'),
+      script(
+        'Escribe un script que primero diga `Revisando N rutas` y luego las liste todas con `ls -d "$@"` (la opción -d muestra la carpeta misma, no lo que tiene adentro).',
+        '#!/bin/bash\necho "Revisando $# rutas"\nls -d "$@"\n',
+        '"$@" entrega cada argumento tal cual, aunque tenga espacios.',
+        { archivoScript: 'revisa.sh', debeUsar: ['posicional'], casos: [{ args: ['docs', 'logs'] }, { args: ['scripts'] }] },
+      ),
+      comp('Completa para quitar el primer argumento.', 'suc=$1\n___\necho "$@"', ['shift'], ['shift', 'unset 1', 'pop', '$1='], 'shift.'),
+    ]),
+    leccion(
+      'u10-examen',
+      'Examen de la unidad',
+      [],
+      [
+        om('¿Qué es $1?', ['El primer argumento', 'El nombre del script', 'El número de argumentos', 'La primera línea'], 0, 'Posición 1.'),
+        leer('echo "$# argumentos, el primero es $1"', 'Con `bash s.sh 1003 1007`, ¿qué imprime?', ['2 argumentos, el primero es 1003', '3 argumentos, el primero es s.sh', '2 argumentos, el primero es s.sh', '1003 argumentos, el primero es 1007'], 0, '$# = 2, $1 = 1003.'),
+        script('Escribe un script que pregunte `¿Nombre? ` y salude: `Hola, NOMBRE`.', '#!/bin/bash\nread -r -p "¿Nombre? " nombre\necho "Hola, $nombre"\n', 'read -r -p.', { archivoScript: 'hola.sh', debeUsar: ['cmd:read'], casos: [{ stdin: 'Angie\n' }, { stdin: 'Ana María\n' }] }),
+        script('Escribe un script que reciba dos números como argumentos e imprima su suma.', '#!/bin/bash\necho $(($1 + $2))\n', 'Los argumentos dentro de $(( )).', { archivoScript: 'suma.sh', debeUsar: ['posicional', 'arith'], casos: [{ args: ['3', '4'] }, { args: ['100', '23'] }] }),
+        vf('`read $x` guarda en x.', false, 'Va sin $: read x.'),
+        err('¿Qué línea tiene el error?', '#!/bin/bash\nsuc=$1\nshift\necho "Sucursal $1"', 4, 'Después de shift, $1 ya no es la sucursal: la guardaste en suc.', { correccion: ['echo "Sucursal $suc"'] }),
+        emp('Une.', [['read -p', 'Pregunta'], ['$@', 'Todos los argumentos'], ['shift', 'Recorre'], ['$#', 'Cuenta']], 'Repaso.'),
+        leer('read -r a b', 'Entrada: `10.15.3.10 Servidor central`. ¿Qué guarda b?', ['Servidor', 'Servidor central', '10.15.3.10', 'central'], 1, 'Lo que sobra va a la última.'),
+        comp('Completa para que el script muestre su propio nombre.', 'echo "Uso: ___ SUCURSAL"', ['$0'], ['$0', '$1', '$#', '$@'], 'Así se arman los mensajes de uso.'),
+        script('Escribe un script que reciba una sucursal y cuente cuántos tickets tiene en tickets.csv (grep -c con el argumento).', '#!/bin/bash\ngrep -c "$1" tickets.csv\n', 'grep -c "$1".', { archivoScript: 'cuantos.sh', debeUsar: ['posicional', 'opt:grep:-c'], casos: [{ args: ['1003'] }, { args: ['1007'] }, { args: ['1009'] }] }),
+        ord('Ordena el script.', ['#!/bin/bash', 'usr=$1', 'suc=$2', 'echo "Conectando a $usr@suc$suc.ff"'], 'Argumentos a variables con nombre: más fácil de leer.'),
+      ],
+      true,
+    ),
+  ],
+};
