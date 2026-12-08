@@ -46,24 +46,25 @@ Solo si cambias `tests/golden/cases.mjs`, vuelve a generarlo en una máquina con
 npm run golden
 ```
 
-## Qué incluye (Fase 1)
+## Qué incluye (Fases 1 y 2)
 
 - **Intérprete de Bash propio** (TypeScript) sobre un sistema de archivos virtual.
-  - Tuberías, redirecciones, comillas, expansiones, globs, `if`/`case`/`for`/`while`, funciones, arreglos, aritmética, `[[ ]]`, here-docs, señales simuladas, alias y más.
+  - Tuberías, redirecciones, comillas, expansiones, globs, `if`/`case`/`for`/`while`/`until`, `[[ ]]`, `=~`, aritmética, `read`, here-strings, funciones, arreglos, señales simuladas, alias y más.
   - Comandos: `ls cd pwd cat less head tail grep wc sort uniq cut tr nl paste seq mkdir touch cp mv rm find chmod echo printf man help sleep date xargs` y otros.
   - 440 casos comparados contra bash 5.2 real: 437 iguales y 3 diferencias conocidas (ver `DIFERENCIAS_CON_BASH.md`).
 - **Terminal** (xterm.js) con edición de línea, historial, Tab para completar, prompt de continuación (`>`), Ctrl+C y barra de teclas en celular.
 - **nano simulado**, con resaltado de sintaxis y sus atajos (^O guardar, ^X salir, ^W buscar…).
-- **Motor de lecciones** con los 13 tipos de ejercicio:
-  - Concepto, opción múltiple, verdadero/falso, ¿qué imprime?, completar, ordenar líneas.
-  - Encuentra el error (señalar la línea y corregirla), traducir, de memoria, emparejar.
-  - Tarea en terminal, escribir script, leer código.
-- **Validadores**: corren tu respuesta en un mundo limpio y revisan archivos, salida, carpeta actual, comandos usados y código de salida.
-- **Conchita** te explica cada error en español sencillo (comandos mal escritos, espacios que faltan, comillas sin cerrar…).
+- **Motor de lecciones** con los 13 tipos de ejercicio (incluye escribir scripts que se prueban con varios argumentos y entradas).
+- **Conchita** te explica cada error en español sencillo.
 - **XP, vidas, racha, meta diaria, cofres, estrellas y logros.** Los ejercicios fallados quedan en **Repasar errores**.
-- **Guardado local** y exportar/importar progreso (Perfil).
-- **Mapa del camino** y **Laboratorio** (terminal libre, se guarda solo y se puede reiniciar).
-- **Contenido: Sección A completa.** Son 6 unidades (U0–U5), 35 lecciones y 416 ejercicios, con exámenes para saltar unidades y tarjetas de «Ya entiendes esto».
+- **Fuerza por habilidad**: cada lección es una habilidad cuya fuerza baja con el tiempo y con los errores. El mapa avisa cuáles se están debilitando y **Practicar** arma una sesión con las más débiles (y devuelve una vida).
+- **Mi libreta**: cada concepto aprendido queda ahí, con ejemplo y buscador.
+- **Estadísticas** en el Perfil: XP de 14 días, ejercicios hechos, precisión, tiempo y fuerza por habilidad.
+- **Guardado**: en el navegador siempre; además, abierta desde claude.ai, se guarda en tu cuenta y te sigue en cualquier aparato (las dos copias se juntan sin perder avances). También se puede exportar/importar.
+- **Contenido**: 1048 ejercicios en 92 lecciones.
+  - Sección A · Primeros pasos en la terminal (U0–U5, 416 ejercicios).
+  - Sección B · Tus primeros scripts (U6–U10, 292 ejercicios).
+  - Sección C · Decisiones y repeticiones (U11–U16, 340 ejercicios).
 
 Lo que falta para las siguientes fases está en `PENDIENTES.md`.
 
