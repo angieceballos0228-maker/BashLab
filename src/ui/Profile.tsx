@@ -66,7 +66,7 @@ export function Perfil({ p, nube, onImportar, onReiniciar }: { p: Progreso; nube
       <section class="tarjeta perfil-head">
         <Conchita humor="feliz" size={100} />
         <div>
-          <h1>Angie</h1>
+          <h1>{p.ajustes.nombre || 'Tu perfil'}</h1>
           <p class="muted">Aprendiendo Bash con Conchita</p>
         </div>
       </section>
@@ -223,6 +223,10 @@ export function AjustesView({ a, onCambio }: { a: Ajustes; onCambio: (a: Ajustes
   return (
     <div class="ajustes tarjeta">
       <h1>Ajustes</h1>
+      <label class="campo">
+        Tu nombre
+        <input type="text" maxLength={30} value={a.nombre} placeholder="¿Cómo te llamamos?" onInput={(e) => set('nombre', (e.target as HTMLInputElement).value)} />
+      </label>
       <fieldset>
         <legend>Meta diaria</legend>
         <div class="fila">

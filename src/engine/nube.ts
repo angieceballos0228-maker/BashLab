@@ -1,7 +1,7 @@
 // Guardado en la cuenta de claude.ai (capacidad `db` del artifact).
 // Si la app se abre como archivo suelto, `window.claude` no existe y todo queda en localStorage.
 
-export type EstadoNube = 'local' | 'conectando' | 'nube' | 'error';
+export type EstadoNube = 'buscando' | 'local' | 'conectando' | 'nube' | 'error';
 
 interface Ref {
   get(): Promise<{ exists: boolean; data(): any; metadata?: { fromCache?: boolean } }>;
@@ -130,4 +130,17 @@ export function guardarLab(json: string | null) {
   }
   labRemoto = json;
   if (labListo) void nube().then((n) => n?.escribir('lab', json ?? '', ts));
+}
+
+/** Nombre de pila de la cuenta (solo para sugerirlo; la persona decide cómo la llamamos). */
+export async function nombreDeCuenta(): Promise<string> {
+  try {
+    const c = (globalThis as any).claude;
+    if (!c || typeof c.use !== 'function') return '';
+    const user = await c.use('user');
+    const yo = user ? await conTiempo<any>(user.me(), 8000) : null;
+    return String(yo?.name || '').trim().split(/\s+/)[0] ?? '';
+  } catch {
+    return '';
+  }
 }

@@ -20,6 +20,7 @@ import {
   ganarVida,
   fusionar,
   validarImportado,
+  virgen,
   LOGROS,
   VIDAS_MAX,
   type Progreso,
@@ -27,7 +28,8 @@ import {
 import { COFRE_XP } from '../engine/path';
 import { buscarEjercicio, HABILIDADES } from '../content';
 import { sesionPractica, habilidadesDebiles } from '../engine/practica';
-import { nube, marcarLabSincronizado, type EstadoNube } from '../engine/nube';
+import { nube, marcarLabSincronizado, nombreDeCuenta, type EstadoNube } from '../engine/nube';
+import { Bienvenida } from './Bienvenida';
 import { LibretaView } from './Libreta';
 import { MapView } from './MapView';
 import { LessonPlayer, type ResultadoLeccion } from './Lesson';
@@ -69,23 +71,35 @@ export function App() {
   const [resumen, setResumen] = useState<Resumen | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
   const [, tick] = useState(0);
-  const [estadoNube, setEstadoNube] = useState<EstadoNube>('local');
+  const [estadoNube, setEstadoNube] = useState<EstadoNube>('buscando');
   const nubeLista = useRef(false); // ya se leyó la copia de la nube
   const desdeNube = useRef(false);
 
   useEffect(() => {
-    const q = desdeNube.current ? p : { ...p, actualizado: Date.now() };
+    const nada = virgen(p); // aún no hay nada que guardar (no pisar la copia de la nube)
+    const q = desdeNube.current || nada ? p : { ...p, actualizado: Date.now() };
     desdeNube.current = false;
     guardar(q);
-    if (nubeLista.current) void nube().then((n) => n?.escribir('progreso', JSON.stringify(q), q.actualizado));
+    if (nubeLista.current && !nada) void nube().then((n) => n?.escribir('progreso', JSON.stringify(q), q.actualizado));
   }, [p]);
+
+  // Quien ya estudiaba antes de que existiera el nombre: se sugiere el de su cuenta.
+  useEffect(() => {
+    if (estadoNube !== 'nube' || p.ajustes.nombre || virgen(p)) return;
+    void nombreDeCuenta().then((n) => n && setP((x) => (x.ajustes.nombre ? x : { ...x, ajustes: { ...x.ajustes, nombre: n } })));
+  }, [estadoNube]);
 
   // Guardado en la cuenta (solo cuando la app corre en claude.ai).
   useEffect(() => {
     let vivo = true;
+    const espera = setTimeout(() => setEstadoNube((e) => (e === 'buscando' ? 'local' : e)), 8000);
     const sincronizar = async () => {
       const n = await nube();
-      if (!n || !vivo) return;
+      if (!vivo) return;
+      if (!n) {
+        setEstadoNube((e) => (e === 'buscando' ? 'local' : e));
+        return;
+      }
       if (!nubeLista.current) setEstadoNube('conectando');
       try {
         const [rp, rl] = await Promise.all([n.leer('progreso'), n.leer('lab')]);
@@ -113,6 +127,7 @@ export function App() {
     const reintento = setInterval(() => !nubeLista.current && void sincronizar(), 60000);
     return () => {
       vivo = false;
+      clearTimeout(espera);
       document.removeEventListener('visibilitychange', vis);
       clearInterval(reintento);
     };
@@ -222,6 +237,11 @@ export function App() {
     setP(sumarXP({ ...p, cofres: { ...p.cofres, [id]: true } }, COFRE_XP));
     setAviso(`🎁 ¡Abriste un cofre! +${COFRE_XP} XP`);
   };
+
+  // Primera vez: pedir el nombre (cuando ya se sabe si hay progreso guardado en la cuenta).
+  if (virgen(p) && estadoNube !== 'buscando' && estadoNube !== 'conectando') {
+    return <Bienvenida enCuenta={estadoNube === 'nube'} onListo={(nombre, meta) => setP((x) => ({ ...x, ajustes: { ...x.ajustes, nombre, meta } }))} />;
+  }
 
   const metaPct = Math.min(100, Math.round((xpHoy(p) / p.ajustes.meta) * 100));
 

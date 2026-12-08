@@ -25,7 +25,7 @@ export function MapView({ p, onAbrir, onCofre, onRepaso, onPracticar, debiles }:
       <section class="mapa-head">
         <Conchita humor={sig ? 'feliz' : 'fiesta'} size={110} />
         <div>
-          <h1>{sig ? '¡A practicar!' : '¡Terminaste todo lo disponible!'}</h1>
+          <h1>{sig ? `¡A practicar${p.ajustes.nombre ? `, ${p.ajustes.nombre}` : ''}!` : '¡Terminaste todo lo disponible!'}</h1>
           <p>{sig ? `Sigue con: ${sig.u.titulo} · ${sig.l.titulo}` : 'Mientras llegan las siguientes secciones, repasa o juega en el Laboratorio.'}</p>
           <div class="fila">
             {sig && (

@@ -104,4 +104,10 @@ describe('fusionar (nube + navegador)', () => {
     expect(f.actualizado).toBe(200);
     expect(fusionar(b, a)).toEqual(f);
   });
+  test('un aparato nuevo (progreso vacío) no pisa lo guardado en la cuenta', () => {
+    const nuevo = { ...nuevoProgreso(), actualizado: Date.now() };
+    const cuenta = { ...registrarLeccion(sumarXP(nuevoProgreso(), 40), 'u0-l1', 9, 10), actualizado: 5, ajustes: { ...nuevoProgreso().ajustes, nombre: 'Luz', meta: 30 } };
+    expect(fusionar(nuevo, cuenta)).toEqual(cuenta);
+    expect(fusionar(cuenta, nuevo)).toEqual(cuenta);
+  });
 });

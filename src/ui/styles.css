@@ -1311,3 +1311,19 @@ input:focus {
 .entrada h3 { margin: 0; font-size: 1.05rem; }
 .entrada small { display: block; margin-bottom: 6px; }
 .vacio { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+
+/* ---------------------------------------------------------------- bienvenida */
+.bienvenida { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+.bienvenida form { max-width: 520px; width: 100%; display: flex; flex-direction: column; gap: 14px; align-items: stretch; text-align: left; }
+.bienvenida form > svg, .bienvenida form > .conchita { align-self: center; }
+.bienvenida h1 { margin: 0; text-align: center; }
+.bienvenida fieldset { border: 0; padding: 0; margin: 0; }
+.bienvenida legend { font-weight: 600; margin-bottom: 8px; }
+.metas { display: grid; gap: 8px; }
+.metas .chip { text-align: left; }
+.campo { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+.campo input { font: inherit; font-weight: 400; font-size: 16px; padding: 12px 14px; border: 2px solid var(--linea); border-radius: 12px; background: var(--tarjeta); color: inherit; }
+.campo input:focus { outline: none; border-color: var(--teal); }
+.error-campo { color: var(--coral); margin: -6px 0 0; }
+.metas .chip { font: inherit; padding: 10px 14px; }
+.bienvenida .btn.grande { justify-content: center; text-align: center; }

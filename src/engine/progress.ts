@@ -23,6 +23,8 @@ export interface Ajustes {
   movimientoReducido: boolean;
   meta: number; // 10 | 20 | 30 | 50
   altoContraste: boolean;
+  /** Cómo quiere que la llamen (lo escribe la persona). */
+  nombre: string;
 }
 
 export interface Progreso {
@@ -73,7 +75,7 @@ export function nuevoProgreso(): Progreso {
     cofres: {},
     errores: [],
     logros: [],
-    ajustes: { fontSize: 15, sinVidas: false, movimientoReducido: false, meta: 20, altoContraste: false },
+    ajustes: { fontSize: 15, sinVidas: false, movimientoReducido: false, meta: 20, altoContraste: false, nombre: '' },
     comandosLab: 0,
     creado: Date.now(),
     habilidades: {},
@@ -290,7 +292,14 @@ function maxPorClave(a: Record<string, number>, b: Record<string, number>): Reco
  * lecciones, cofres y logros se suman; XP y rachas toman el máximo;
  * lo demás (vidas, ajustes, errores) viene de la copia más reciente.
  */
+/** Un progreso recién creado, sin nada hecho todavía. */
+export function virgen(p: Progreso): boolean {
+  return p.xp === 0 && Object.keys(p.lecciones).length === 0 && !p.ajustes.nombre && p.comandosLab === 0;
+}
+
 export function fusionar(a: Progreso, b: Progreso): Progreso {
+  if (virgen(a)) return b;
+  if (virgen(b)) return a;
   const [nuevo, viejo] = (a.actualizado ?? 0) >= (b.actualizado ?? 0) ? [a, b] : [b, a];
   const lecciones: Record<string, ProgresoLeccion> = { ...viejo.lecciones };
   for (const [k, l] of Object.entries(nuevo.lecciones)) {

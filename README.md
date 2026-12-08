@@ -60,6 +60,7 @@ npm run golden
 - **Fuerza por habilidad**: cada lección es una habilidad cuya fuerza baja con el tiempo y con los errores. El mapa avisa cuáles se están debilitando y **Practicar** arma una sesión con las más débiles (y devuelve una vida).
 - **Mi libreta**: cada concepto aprendido queda ahí, con ejemplo y buscador.
 - **Estadísticas** en el Perfil: XP de 14 días, ejercicios hechos, precisión, tiempo y fuerza por habilidad.
+- **Varias personas**: la primera vez, BashLab pregunta tu nombre y tu meta diaria. Cada quien que abra el link con su cuenta tiene su propio progreso, privado.
 - **Guardado**: en el navegador siempre; además, abierta desde claude.ai, se guarda en tu cuenta y te sigue en cualquier aparato (las dos copias se juntan sin perder avances). También se puede exportar/importar.
 - **Contenido**: 1048 ejercicios en 92 lecciones.
   - Sección A · Primeros pasos en la terminal (U0–U5, 416 ejercicios).
