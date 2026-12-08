@@ -1,0 +1,122 @@
+// Sección C · Unidad 15: while, until, break y continue
+import { concepto, om, vf, qi, comp, ord, err, trad, mem, emp, tarea, script, leer, leccion, salida, usa } from '../dsl';
+import type { Unidad } from '../../engine/types';
+
+export const U15: Unidad = {
+  id: 'u15',
+  seccion: 'C',
+  titulo: 'while, until, break y continue',
+  descripcion: 'Repetir mientras algo se cumpla, y saber cuándo parar.',
+  lecciones: [
+    leccion('u15-l1', 'while: mientras se cumpla', ['while'], [
+      concepto(
+        'Repetir mientras…',
+        '`while` repite el bloque **mientras** la condición salga con 0:\n\n```\ni=1\nwhile (( i <= 3 )); do\n    echo "Vuelta $i"\n    ((i++))\ndone\n```\n\nSi olvidas cambiar `i`, la condición nunca deja de cumplirse: ¡ciclo infinito! (En la terminal se detiene con **Ctrl+C**.)',
+      ),
+      qi('i=1\nwhile (( i <= 3 )); do\n    echo "Vuelta $i"\n    ((i++))\ndone', 'Se detiene cuando i llega a 4.'),
+      qi('n=10\nwhile (( n > 1 )); do\n    ((n /= 2))\n    echo $n\ndone', '10 → 5 → 2 → 1.'),
+      vf('Si la condición de while es falsa desde el inicio, el bloque no se ejecuta ni una vez.', true, 'Se revisa antes de cada vuelta, incluida la primera.'),
+      err('Este ciclo nunca termina. ¿Qué línea falta corregir?', 'i=1\nwhile (( i <= 3 )); do\n    echo $i\ndone', 3, 'Nunca se cambia i: falta ((i++)) dentro del ciclo. Por ejemplo: echo $i; ((i++))', { correccion: ['    echo $i; ((i++))', 'echo $i; ((i++))', 'echo $((i++))'] }),
+      ord('Ordena.', ['intento=1', 'while (( intento <= 3 )); do', '    echo "Intento $intento"', '    ((intento++))', 'done'], 'Inicio, condición, cuerpo con el cambio.'),
+      script(
+        'Escribe un script que cuente hacia atrás desde el número que recibe hasta 1 y al final imprima `¡Listo!`.',
+        '#!/bin/bash\nn=$1\nwhile (( n > 0 )); do\n    echo $n\n    ((n--))\ndone\necho "¡Listo!"\n',
+        'while con contador que baja.',
+        { archivoScript: 'cuenta.sh', debeUsar: ['while'], casos: [{ args: ['3'] }, { args: ['1'] }, { args: ['0'] }] },
+      ),
+      emp('Une.', [['while', 'Mientras se cumpla'], ['do', 'Empieza el bloque'], ['done', 'Termina el bloque'], ['Ctrl+C', 'Detener un ciclo infinito']], 'while.'),
+      leer('x=1\nwhile (( x < 20 )); do\n    ((x *= 3))\ndone\necho $x', '¿Qué imprime?', ['9', '27', '20', '3'], 1, '1 → 3 → 9 → 27 (y 27 ya no es menor que 20).'),
+      comp('Completa.', 'while (( n < 5 )); ___\n    ((n++))\n___', [['do'], ['done']], ['do', 'done', 'then', 'fi'], 'Igual que for: do … done.'),
+      mem('Con while, imprime 1, 2 y 3 (uno por línea) usando una variable i.', 'i=1\nwhile (( i <= 3 )); do echo $i; ((i++)); done', 'Inicio, condición y aumento.', { debeUsar: ['while'] }),
+    ]),
+    leccion('u15-l2', 'until: hasta que se cumpla', ['until'], [
+      concepto(
+        'Lo contrario de while',
+        '`until` repite **hasta que** la condición se cumpla (mientras sea falsa):\n\n```\ni=1\nuntil (( i > 3 )); do\n    echo $i\n    ((i++))\ndone\n```\n\nEs lo mismo que `while ! condición`. Usa la que se lea más natural.',
+      ),
+      qi('i=1\nuntil (( i > 3 )); do\n    echo $i\n    ((i++))\ndone', 'Para cuando i > 3.'),
+      vf('`until (( x == 5 ))` repite mientras x sea distinto de 5.', true, 'Hasta que sea 5.'),
+      qi('n=0\nuntil [[ -d practicas ]]; do\n    ((n++))\ndone\necho "vueltas: $n"', 'La carpeta ya existe: la condición se cumple desde el inicio y no hay vueltas.'),
+      om('¿Cuál es equivalente a `until (( i >= 10 ))`?', ['while (( i >= 10 ))', 'while (( i < 10 ))', 'while (( i > 10 ))', 'for i in 10'], 1, 'Lo contrario de i >= 10 es i < 10.'),
+      script(
+        'Escribe un script que duplique un número (empezando en 1) hasta que sea mayor que el argumento, y al final imprima el resultado.',
+        '#!/bin/bash\nn=1\nuntil (( n > $1 )); do\n    ((n *= 2))\ndone\necho $n\n',
+        'until con una condición numérica.',
+        { archivoScript: 'duplica.sh', debeUsar: ['until'], casos: [{ args: ['10'] }, { args: ['100'] }, { args: ['0'] }] },
+      ),
+      emp('Une.', [['while c', 'Mientras c se cumpla'], ['until c', 'Hasta que c se cumpla'], ['while ! c', 'Lo mismo que until c'], ['done', 'Cierra los dos']], 'while contra until.'),
+      leer('i=5\nuntil (( i == 0 )); do\n    ((i -= 2))\n    (( i < 0 )) && i=0\ndone\necho $i', '¿Qué imprime?', ['0', '1', '-1', 'Nunca termina'], 0, '5 → 3 → 1 → -1, que se ajusta a 0.'),
+      err('¿Qué línea hace que el ciclo nunca entre?', 'n=1\nuntil (( n < 5 )); do\n    ((n++))\ndone', 2, 'n ya es menor que 5: until se detiene antes de empezar. Para contar hasta 5 sería until (( n >= 5 )).', { correccion: ['until (( n >= 5 )); do', 'until (( n == 5 )); do', 'until (( n > 4 )); do'] }),
+      comp('Completa para repetir hasta que intento valga 3.', '___ (( intento == 3 )); do\n    ((intento++))\ndone', ['until'], ['until', 'while', 'if', 'for'], 'Hasta que.'),
+      mem('Con until, imprime 3, 2 y 1 (uno por línea) usando n=3.', 'n=3\nuntil (( n == 0 )); do echo $n; ((n--)); done', 'until con contador que baja.', { debeUsar: ['until'] }),
+    ]),
+    leccion('u15-l3', 'while : y break', ['cmd::', 'cmd:break'], [
+      concepto(
+        'El ciclo infinito a propósito',
+        '`:` es un comando que no hace nada y siempre sale con 0 (como true). Por eso\n\n`while :; do ... done`\n\nrepite **para siempre**. Se usa para menús y monitoreos que corren hasta que alguien diga «basta».',
+      ),
+      concepto(
+        'break: salir del ciclo',
+        '`break` termina el ciclo **en ese momento** y sigue después del done:\n\n```\nwhile :; do\n    read -r -p "Opción (q = salir): " op\n    [[ $op == q ]] && break\n    echo "Elegiste $op"\ndone\n```',
+      ),
+      script(
+        'Escribe un menú: un `while :` que lea una opción (`read -r op`); si es q, sale con break; si no, imprime `Elegiste OP`. Al final imprime `Adiós`.',
+        '#!/bin/bash\nwhile :; do\n    read -r op\n    [[ $op == q ]] && break\n    echo "Elegiste $op"\ndone\necho "Adiós"\n',
+        'El esqueleto de cualquier menú. (Al probar, se escriben 1, 2 y q.)',
+        { archivoScript: 'menu.sh', debeUsar: ['while', 'cmd:break'], casos: [{ stdin: '1\n2\nq\n' }, { stdin: 'q\n' }] },
+      ),
+      qi('i=0\nwhile :; do\n    ((i++))\n    (( i == 4 )) && break\ndone\necho "Salí en $i"', 'break corta el ciclo cuando i llega a 4.'),
+      vf('`break` termina todo el script.', false, 'Solo el ciclo; el script sigue después de done. Para terminar el script se usa exit.'),
+      qi('for n in 3 8 12 5; do\n    if (( n > 10 )); then\n        echo "Encontré $n"\n        break\n    fi\ndone', 'break también funciona en for: se detiene al encontrar el primero.'),
+      emp('Une.', [[':', 'No hace nada y sale con 0'], ['while :', 'Ciclo infinito'], ['break', 'Sale del ciclo'], ['exit', 'Sale del script']], 'Salir a tiempo.'),
+      leer('while :; do\n    read -r t || break\n    echo "> $t"\ndone', 'Si la entrada tiene dos líneas (a y b), ¿qué imprime?', ['> a\n> b', '> a', 'Nunca termina', 'Nada'], 0, 'Cuando ya no hay más que leer, read falla y el || break sale del ciclo.'),
+      err('Angie quiere que con q se salga del menú y luego se imprima «Adiós». ¿Qué línea está mal?', 'while :; do\n    read -r op\n    [[ $op == q ]] && exit\n    echo "Elegiste $op"\ndone\necho "Adiós"', 3, 'exit termina todo el script, así que «Adiós» nunca se imprime. Para salir solo del ciclo va break.', { correccion: ['    [[ $op == q ]] && break', '[[ $op == q ]] && break'] }),
+      comp('Completa para salir del ciclo cuando op sea q.', '[[ $op == q ]] && ___', ['break'], ['break', 'exit', 'continue', 'done'], 'break.'),
+    ]),
+    leccion('u15-l4', 'continue: saltar una vuelta', ['cmd:continue'], [
+      concepto(
+        'continue: a la siguiente',
+        '`continue` se salta **el resto de esta vuelta** y pasa a la siguiente. Sirve para ignorar casos:\n\n```\nfor suc in 1001 1002 1003 1004; do\n    [[ $suc == 1002 ]] && continue\n    echo "Revisando $suc"\ndone\n```',
+      ),
+      qi('for suc in 1001 1002 1003; do\n    [[ $suc == 1002 ]] && continue\n    echo "Revisando $suc"\ndone', 'La 1002 se salta.'),
+      qi('for n in 1 2 3 4 5 6; do\n    (( n % 2 == 0 )) || continue\n    echo $n\ndone', 'Solo los pares llegan al echo.'),
+      vf('`continue` termina el ciclo.', false, 'Solo salta a la siguiente vuelta; break es el que termina.'),
+      script(
+        'Escribe un script que recorra sus argumentos y, con continue, se salte los vacíos; a los demás los imprime como `- ARG`.',
+        '#!/bin/bash\nfor a in "$@"; do\n    [[ -z $a ]] && continue\n    echo "- $a"\ndone\n',
+        'continue para ignorar casos que no sirven.',
+        { archivoScript: 'lista.sh', debeUsar: ['for', 'cmd:continue'], casos: [{ args: ['uno', '', 'dos'] }, { args: [''] }] },
+      ),
+      emp('Une.', [['break', 'Termina el ciclo'], ['continue', 'Salta a la siguiente vuelta'], ['exit', 'Termina el script'], ['done', 'Fin del bloque del ciclo']], 'Tres formas de cortar.'),
+      leer('for x in a b c d; do\n    [[ $x == b ]] && continue\n    [[ $x == d ]] && break\n    echo $x\ndone', '¿Qué imprime?', ['a c', 'a b c', 'a c d', 'a'], 0, 'b se salta, en d se termina.'),
+      script(
+        'Escribe un script que lea líneas de la entrada (while read) hasta que se acabe, se salte las que empiezan con # y muestre las demás.',
+        '#!/bin/bash\nwhile read -r l; do\n    [[ $l == \\#* ]] && continue\n    echo "$l"\ndone\n',
+        'En el patrón, el # va escapado (\\#) para que no se tome como comentario.',
+        { archivoScript: 'sin_comentarios.sh', debeUsar: ['while', 'cmd:continue'], casos: [{ stdin: '# lista\nCaja 1\n# otra\nCaja 2\n' }] },
+      ),
+      err('¿Qué línea hace que nunca se imprima nada después del primer número impar?', 'for n in 2 3 4; do\n    (( n % 2 == 1 )) && break\n    echo $n\ndone', 2, 'break termina todo el ciclo; para solo saltar los impares va continue.', { correccion: ['    (( n % 2 == 1 )) && continue', '(( n % 2 == 1 )) && continue'] }),
+      tarea('Con un for del 1 al 5 y continue, imprime todos menos el 3.', [usa('cmd:continue'), salida({ igual: '1\n2\n4\n5' })], 'for i in {1..5}; do [[ $i == 3 ]] && continue; echo $i; done', 'continue cuando i es 3.'),
+      comp('Completa para saltar a la siguiente vuelta.', '[[ -z $ip ]] && ___', ['continue'], ['continue', 'break', 'exit', 'next'], 'continue.'),
+    ]),
+    leccion(
+      'u15-examen',
+      'Examen de la unidad',
+      [],
+      [
+        qi('i=3\nwhile (( i > 0 )); do echo $i; ((i--)); done', 'Cuenta regresiva.'),
+        qi('for x in 1 2 3 4; do (( x == 3 )) && break; echo $x; done', 'Se detiene en 3.'),
+        om('¿Qué hace `while :`?', ['Nunca se ejecuta', 'Repite para siempre (hasta un break)', 'Repite una vez', 'Es un error'], 1, ': siempre sale con 0.'),
+        vf('`until (( x > 5 ))` repite mientras x sea menor o igual a 5.', true, 'Hasta que sea mayor que 5.'),
+        script('Escribe un script que lea números de la entrada (uno por línea) hasta que se acaben y al final imprima `Total: X` con la suma.', '#!/bin/bash\ntotal=0\nwhile read -r n; do\n    ((total += n))\ndone\necho "Total: $total"\n', 'while read acumulando.', { archivoScript: 'total.sh', debeUsar: ['while', 'cmd:read'], casos: [{ stdin: '5\n10\n20\n' }, { stdin: '' }] }),
+        err('¿Qué línea provoca un ciclo infinito?', 'n=5\nwhile (( n > 0 )); do\n    ((n++))\ndone', 3, 'n sube y siempre es mayor que 0. Debía bajar: ((n--)).', { correccion: ['    ((n--))', '((n--))'] }),
+        emp('Une.', [['while', 'Mientras'], ['until', 'Hasta que'], ['break', 'Sal del ciclo'], ['continue', 'Siguiente vuelta']], 'Repaso.'),
+        tarea('Con while, imprime los múltiplos de 5 del 5 al 20.', [usa('while'), salida({ igual: '5\n10\n15\n20' })], 'n=5\nwhile (( n <= 20 )); do echo $n; ((n += 5)); done', 'Paso de 5.'),
+        leer('i=0\nwhile :; do\n    ((i++))\n    (( i % 2 == 0 )) && continue\n    (( i > 5 )) && break\n    echo $i\ndone', '¿Qué imprime?', ['1 3 5', '1 2 3 4 5', '2 4', '1 3 5 7'], 0, 'Los pares se saltan; al llegar a 7 se termina.'),
+        mem('Escribe un while : que imprima "una vez" y luego salga con break.', 'while :; do echo "una vez"; break; done', 'while : con break.', { debeUsar: ['while', 'cmd:break'] }),
+        comp('Completa para repetir mientras i sea menor que 3.', '___ (( i < 3 )); do ((i++)); done', ['while'], ['while', 'until', 'for', 'if'], 'Mientras.'),
+      ],
+      true,
+    ),
+  ],
+};

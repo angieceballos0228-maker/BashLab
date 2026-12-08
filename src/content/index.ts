@@ -12,6 +12,12 @@ import { U7 } from './b/u7';
 import { U8 } from './b/u8';
 import { U9 } from './b/u9';
 import { U10 } from './b/u10';
+import { U11 } from './c/u11';
+import { U12 } from './c/u12';
+import { U13 } from './c/u13';
+import { U14 } from './c/u14';
+import { U15 } from './c/u15';
+import { U16 } from './c/u16';
 
 export const SECCIONES: Seccion[] = [
   {
@@ -26,11 +32,16 @@ export const SECCIONES: Seccion[] = [
     descripcion: 'Guardar comandos en archivos, variables, comillas, cuentas y argumentos.',
     unidades: [U6, U7, U8, U9, U10],
   },
+  {
+    id: 'C',
+    titulo: 'Sección C · Decisiones y repeticiones',
+    descripcion: 'Códigos de salida, if, case, for, while y leer archivos línea por línea.',
+    unidades: [U11, U12, U13, U14, U15, U16],
+  },
 ];
 
 /** Secciones que vienen en fases posteriores (se muestran bloqueadas en el mapa). */
 export const PROXIMAS: { id: string; titulo: string; descripcion: string }[] = [
-  { id: 'C', titulo: 'Sección C · Decisiones y repeticiones', descripcion: 'Códigos de salida, if, case, for, while y leer archivos línea por línea.' },
   { id: 'D', titulo: 'Sección D · Organizar tu código', descripcion: 'Funciones, arreglos, asociativos, expansiones, source y librerías.' },
   { id: 'E', titulo: 'Sección E · Procesar texto como experta', descripcion: 'Expresiones regulares, cut/sort/uniq, awk, sed y tablas con printf.' },
   { id: 'F', titulo: 'Sección F · Hablar con otros servidores', descripcion: 'Here-docs, local vs remoto, ssh/rsh y dbaccess (todo simulado).' },

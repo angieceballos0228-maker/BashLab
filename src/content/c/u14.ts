@@ -1,0 +1,128 @@
+// Sección C · Unidad 14: for
+import { concepto, om, vf, qi, comp, ord, err, trad, mem, emp, tarea, script, leer, leccion, archivo, salida, usa } from '../dsl';
+import type { Unidad } from '../../engine/types';
+
+export const U14: Unidad = {
+  id: 'u14',
+  seccion: 'C',
+  titulo: 'Repetir con for',
+  descripcion: 'Hacer lo mismo con cada elemento de una lista.',
+  lecciones: [
+    leccion('u14-l1', 'for con una lista', ['for'], [
+      concepto(
+        'Repetir para cada elemento',
+        '`for` repite un bloque **una vez por cada elemento** de una lista. En cada vuelta, la variable toma el siguiente valor:\n\n```\nfor suc in 1003 1007 1010; do\n    echo "Revisando $suc"\ndone\n```\n\n`do` abre el bloque y `done` lo cierra.',
+      ),
+      qi('for suc in 1003 1007 1010; do\n    echo "Revisando $suc"\ndone', 'Tres elementos, tres vueltas.'),
+      qi('for c in rojo verde; do\n    echo "Color: $c"\ndone\necho "Fin"', 'Después del done sigue el resto.'),
+      ord('Ordena.', ['for u in root informix sas; do', '    echo "Usuario: $u"', 'done'], 'for … in …; do, cuerpo, done.'),
+      vf('La lista del for se separa con comas: `for x in a, b, c`.', false, 'Con espacios. Con comas, las comas formarían parte de los valores.'),
+      err('¿Qué línea está mal?', 'for n in 1 2 3; then\n    echo $n\ndone', 1, 'En for se usa do, no then.', { correccion: ['for n in 1 2 3; do'] }),
+      tarea('Con un for, imprime `Hola X` para Ana, Luis y Sofía (una línea cada uno).', [usa('for'), salida({ igual: 'Hola Ana\nHola Luis\nHola Sofía' })], 'for n in Ana Luis Sofía; do echo "Hola $n"; done', 'Una vuelta por nombre.'),
+      emp('Une.', [['for x in ...', 'Recorre una lista'], ['do', 'Empieza el bloque'], ['done', 'Termina el bloque'], ['$x', 'El valor de esta vuelta']], 'Partes de for.'),
+      script(
+        'Escribe un script que, para las sucursales 1003, 1007 y 1009, muestre la línea de cada una en sucursales.txt.',
+        '#!/bin/bash\nfor suc in 1003 1007 1009; do\n    grep "$suc" sucursales.txt\ndone\n',
+        'Un grep por vuelta.',
+        { archivoScript: 'varias.sh', debeUsar: ['for', 'cmd:grep'] },
+      ),
+      leer('total=0\nfor n in 5 10 20; do\n    ((total += n))\ndone\necho $total', '¿Qué imprime?', ['5 10 20', '35', '20', '0'], 1, 'Suma acumulada: 5 + 10 + 20.'),
+      comp('Completa.', 'for u in root sas; ___\n    echo $u\n___', [['do'], ['done']], ['do', 'done', 'then', 'fi'], 'do … done.'),
+      mem('Con un for, imprime las palabras uno, dos y tres, una por línea.', 'for p in uno dos tres; do echo $p; done', 'for … do echo … done.', { debeUsar: ['for'] }),
+    ]),
+    leccion('u14-l2', 'Rangos: {1..10} y seq', ['brace', 'cmd:seq'], [
+      concepto(
+        'Rangos con llaves',
+        '`{1..5}` se expande a `1 2 3 4 5`. Muy útil con for:\n\n```\nfor i in {1..3}; do\n    echo "Caja $i"\ndone\n```\n\nTambién con paso: `{0..10..5}` → 0 5 10.',
+      ),
+      qi('for i in {1..3}; do\n    echo "Caja $i"\ndone', '{1..3} = 1 2 3.'),
+      qi('echo {1..5}', 'La expansión pasa antes de ejecutar echo.'),
+      qi('echo {0..20..5}', 'Del 0 al 20 de 5 en 5.'),
+      concepto(
+        'seq',
+        '`seq` imprime una secuencia de números, uno por línea:\n\n• `seq 3` → 1 2 3\n• `seq 2 5` → 2 3 4 5\n• `seq 1 2 9` → 1 3 5 7 9 (inicio, paso, fin)\n\nCon `$( )` sirve para for: `for i in $(seq 1 $n)`. Las llaves **no** aceptan variables; seq sí.',
+      ),
+      qi('seq 2 4', 'Del 2 al 4.'),
+      qi('n=3\nfor i in $(seq 1 $n); do\n    echo "Vuelta $i"\ndone', 'seq acepta variables; {1..$n} no funcionaría.'),
+      vf('`for i in {1..$n}` funciona con una variable n.', false, 'Las llaves se expanden antes que las variables: quedaría literal {1..5}. Usa seq o for (( )).'),
+      emp('Une.', [['{1..4}', '1 2 3 4'], ['{a..c}', 'a b c'], ['seq 3', '1 2 3 (uno por línea)'], ['seq 1 2 5', '1 3 5']], 'Rangos.'),
+      script(
+        'Escribe un script que imprima `Caja 1` hasta `Caja N`, donde N llega como primer argumento.',
+        '#!/bin/bash\nfor i in $(seq 1 "$1"); do\n    echo "Caja $i"\ndone\n',
+        'seq porque el final está en una variable.',
+        { archivoScript: 'cajas.sh', debeUsar: ['for', 'cmd:seq'], casos: [{ args: ['3'] }, { args: ['5'] }] },
+      ),
+      tarea('Crea en practicas los archivos dia1.txt a dia5.txt con un solo touch y llaves.', [usa('brace'), archivo('practicas/dia1.txt'), archivo('practicas/dia5.txt')], 'touch practicas/dia{1..5}.txt', 'Las llaves también sirven fuera de for.'),
+      mem('Imprime los números del 10 al 13 con seq.', 'seq 10 13', 'seq inicio fin.', { debeUsar: ['cmd:seq'] }),
+    ]),
+    leccion('u14-l3', 'for (( )) estilo contador', ['cfor'], [
+      concepto(
+        'El for de tres partes',
+        'Otra forma de for, con un contador:\n\n```\nfor ((i = 1; i <= 3; i++)); do\n    echo "Intento $i"\ndone\n```\n\n1. `i = 1` se hace una vez al inicio.\n2. `i <= 3` se revisa antes de cada vuelta.\n3. `i++` se hace al final de cada vuelta.',
+      ),
+      qi('for ((i = 1; i <= 3; i++)); do\n    echo "Intento $i"\ndone', 'Tres vueltas.'),
+      qi('for ((i = 10; i > 0; i -= 3)); do\n    echo $i\ndone', 'Baja de 3 en 3 mientras sea mayor que 0.'),
+      vf('En `for ((i=0; i<3; i++))` la última vuelta tiene i = 3.', false, 'Con i = 3 la condición i < 3 ya no se cumple: las vueltas son 0, 1 y 2.'),
+      ord('Ordena.', ['n=4', 'for ((i = 1; i <= n; i++)); do', '    echo "Caja $i"', 'done'], 'Se puede usar una variable en la condición.'),
+      script(
+        'Escribe un script con for (( )) que reciba N e imprima `Ronda 1 de N`, `Ronda 2 de N`… hasta N.',
+        '#!/bin/bash\nn=$1\nfor ((i = 1; i <= n; i++)); do\n    echo "Ronda $i de $n"\ndone\n',
+        'El for de contador acepta variables sin problema.',
+        { archivoScript: 'rondas.sh', debeUsar: ['cfor'], casos: [{ args: ['2'] }, { args: ['4'] }] },
+      ),
+      emp('Une (en `for ((i=0; i<5; i++))`).', [['i=0', 'Inicio'], ['i<5', 'Condición'], ['i++', 'Paso'], ['5', 'Vueltas en total']], 'Las tres partes.'),
+      err('¿Qué línea tiene el error?', 'for (i = 0; i < 3; i++); do\n    echo $i\ndone', 1, 'Son dos paréntesis: for ((...)).', { correccion: ['for ((i = 0; i < 3; i++)); do', 'for ((i=0; i<3; i++)); do'] }),
+      leer('s=0\nfor ((i = 1; i <= 4; i++)); do\n    ((s += i))\ndone\necho $s', '¿Qué imprime?', ['4', '10', '1234', '5'], 1, '1 + 2 + 3 + 4.'),
+      comp('Completa para contar de 0 a 4.', 'for ((i = 0; i ___ 5; i++)); do echo $i; done', ['<'], ['<', '<=', '>', '=='], 'i < 5: 0, 1, 2, 3, 4.'),
+      mem('Con for (( )), imprime 1, 2 y 3 (uno por línea).', 'for ((i = 1; i <= 3; i++)); do echo $i; done', 'Tres partes separadas por ;.', { debeUsar: ['cfor'] }),
+    ]),
+    leccion('u14-l4', 'Recorrer archivos y argumentos', [], [
+      concepto(
+        'for con comodines',
+        'Puedes recorrer archivos con un comodín:\n\n```\nfor f in logs/*.log; do\n    echo "Revisando $f"\ndone\n```\n\nbash expande `logs/*.log` a la lista de archivos y for los recorre. Usa `"$f"` con comillas por si algún nombre trae espacios.',
+      ),
+      qi('for f in logs/*.log; do\n    echo "Archivo: $f"\ndone', 'Un nombre por vuelta.'),
+      script(
+        'Escribe un script que, para cada archivo .txt de docs, imprima su nombre y cuántas líneas tiene (con `wc -l < "$f"`), así: `docs/x.txt: N`.',
+        '#!/bin/bash\nfor f in docs/*.txt; do\n    echo "$f: $(wc -l < "$f")"\ndone\n',
+        'for + comodín + $( ).',
+        { archivoScript: 'lineas.sh', debeUsar: ['for', 'glob'] },
+      ),
+      concepto(
+        'Recorrer los argumentos',
+        '`for x in "$@"` recorre cada argumento que recibió el script, respetando los que tienen espacios. Es tan común que hay atajo: `for x; do` (sin in) hace lo mismo.',
+      ),
+      script(
+        'Escribe un script que, para cada sucursal que reciba como argumento, imprima `Sucursal X: N tickets` (cuenta con grep -c en tickets.csv).',
+        '#!/bin/bash\nfor suc in "$@"; do\n    echo "Sucursal $suc: $(grep -c "$suc" tickets.csv) tickets"\ndone\n',
+        'Un script que trabaja con cuantas sucursales le des.',
+        { archivoScript: 'por_suc.sh', debeUsar: ['for', 'posicional'], casos: [{ args: ['1003', '1007'] }, { args: ['1001'] }, { args: [] }] },
+      ),
+      vf('`for f in *.txt` también recorre archivos que empiezan con punto.', false, 'Los comodines no incluyen archivos ocultos.'),
+      leer('for x in "$@"; do echo "[$x]"; done', 'Con `bash s.sh "Las Palmas" Centro`, ¿qué imprime?', ['[Las] [Palmas] [Centro]', '[Las Palmas] [Centro]', '[Las Palmas Centro]', '[$@]'], 1, 'Con "$@" cada argumento queda completo.'),
+      err('¿Qué línea parte mal los argumentos con espacios?', '#!/bin/bash\nfor x in $@; do\n    echo "Recibí: $x"\ndone', 2, 'Sin comillas, $@ se parte por espacios. Va "$@".', { correccion: ['for x in "$@"; do'] }),
+      emp('Une.', [['for f in *.log', 'Archivos .log'], ['for x in "$@"', 'Argumentos'], ['for i in {1..3}', 'Rango'], ['for ((i=0;i<3;i++))', 'Contador']], 'Formas de for.'),
+      tarea('Con un for, copia cada archivo de docs a practicas (un cp por vuelta).', [usa('for'), archivo('practicas/contactos.txt'), archivo('practicas/manual_cajas.txt')], 'for f in docs/*; do cp "$f" practicas/; done', 'Claro, `cp docs/* practicas/` también sirve; aquí practicas el for.'),
+      mem('Con un for, muestra el nombre de cada archivo .sh dentro de scripts.', 'for f in scripts/*.sh; do echo "$f"; done', 'for con comodín.', { debeUsar: ['for', 'glob'] }),
+    ]),
+    leccion(
+      'u14-examen',
+      'Examen de la unidad',
+      [],
+      [
+        qi('for x in a b c; do echo -n "$x-"; done; echo', '-n evita el salto de línea; el echo final lo pone.'),
+        qi('for i in {2..6..2}; do echo $i; done', 'De 2 en 2.'),
+        om('¿Qué cierra un for?', ['fi', 'done', 'esac', 'end'], 1, 'done.'),
+        vf('`for i in $(seq 1 $n)` funciona con variables.', true, 'seq sí acepta variables.'),
+        script('Escribe un script que reciba N y sume del 1 al N con un for, imprimiendo `Suma: X`.', '#!/bin/bash\ns=0\nfor ((i = 1; i <= $1; i++)); do\n    ((s += i))\ndone\necho "Suma: $s"\n', 'Acumulador.', { archivoScript: 'suma.sh', debeUsar: ['cfor', 'arithcmd'], casos: [{ args: ['4'] }, { args: ['10'] }, { args: ['1'] }] }),
+        err('¿Qué línea falla?', 'n=3\nfor i in {1..$n}; do\n    echo $i\ndone', 2, 'Las llaves no aceptan variables. Usa $(seq 1 $n) o for (( )).', { correccion: ['for i in $(seq 1 $n); do', 'for ((i = 1; i <= n; i++)); do', 'for ((i=1; i<=n; i++)); do'] }),
+        tarea('Imprime `Equipo 1` a `Equipo 4` con un for.', [usa('for'), salida({ igual: 'Equipo 1\nEquipo 2\nEquipo 3\nEquipo 4' })], 'for i in {1..4}; do echo "Equipo $i"; done', 'Cualquier forma de for vale.'),
+        emp('Une.', [['{1..3}', 'Rango con llaves'], ['seq', 'Rango con variables'], ['"$@"', 'Argumentos'], ['*.log', 'Archivos']], 'Repaso.'),
+        leer('for f in nada/*.txt; do echo "$f"; done', 'Si la carpeta nada no tiene .txt, ¿qué imprime?', ['Nada', 'nada/*.txt', 'Un error', '0'], 1, 'Si el comodín no encuentra nada, se queda tal cual. Por eso a veces se revisa [[ -e $f ]] dentro.'),
+        mem('Con un for y "$@" dentro de un script se recorren los argumentos. En la terminal, recorre la lista root informix sas e imprime cada una.', 'for u in root informix sas; do echo "$u"; done', 'for con lista.', { debeUsar: ['for'] }),
+        comp('Completa para recorrer los archivos .csv.', 'for f in ___; do wc -l "$f"; done', [['*.csv']], ['*.csv', '"*.csv"', '$*.csv', 'csv'], 'Comodín sin comillas.'),
+      ],
+      true,
+    ),
+  ],
+};

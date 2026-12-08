@@ -106,6 +106,7 @@ function walkCond(c: CondExpr, f: Set<string>) {
       walkCond(c.b, f);
       break;
     case 'not':
+      f.add('not');
       walkCond(c.a, f);
       break;
     case 'un':
