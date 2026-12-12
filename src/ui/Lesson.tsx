@@ -4,7 +4,7 @@ import type { Ejercicio, Leccion } from '../engine/types';
 import type { Veredicto } from '../engine/validate';
 import { xpBase } from '../engine/path';
 import { componentePara, NOMBRE_TIPO, type Checker } from './exercises';
-import { Conchita } from './Mascot';
+import { Bashi } from './Mascot';
 import { Md } from './md';
 
 export interface ResultadoLeccion {
@@ -208,7 +208,7 @@ export function LessonPlayer(p: Props) {
       <footer class={`lec-foot ${veredicto ? (veredicto.ok || c?.sinCalificar ? 'ok' : 'mal') : ''}`}>
         {veredicto && !c?.sinCalificar ? (
           <div class="feedback" role="status">
-            <Conchita humor={veredicto.ok ? 'fiesta' : 'oops'} size={64} />
+            <Bashi humor={veredicto.ok ? 'fiesta' : 'oops'} size={64} />
             <div>
               <h3>{veredicto.ok ? ['¡Muy bien!', '¡Eso!', '¡Exacto!', '¡Bien hecho!'][i % 4] : 'Casi…'}</h3>
               {!veredicto.ok && veredicto.motivo && <p class="motivo">{veredicto.motivo}</p>}
@@ -252,7 +252,7 @@ export function LessonPlayer(p: Props) {
       {sinVidasModal && (
         <div class="modal" role="dialog" aria-label="Sin vidas">
           <div class="modal-box">
-            <Conchita humor="dormida" size={96} />
+            <Bashi humor="dormida" size={96} />
             <h3>Te quedaste sin vidas</h3>
             <p>Se recupera una vida cada 30 minutos. Mientras, puedes practicar libremente en el Laboratorio, o activar el modo sin vidas (sin castigo por equivocarte).</p>
             <div class="fila">
@@ -272,7 +272,7 @@ export function LessonPlayer(p: Props) {
       {salirModal && (
         <div class="modal" role="dialog" aria-label="Salir">
           <div class="modal-box">
-            <Conchita humor="pensando" size={96} />
+            <Bashi humor="pensando" size={96} />
             <h3>¿Salir de la lección?</h3>
             <p>Perderás el avance de esta lección (las vidas que ya usaste no regresan).</p>
             <div class="fila">

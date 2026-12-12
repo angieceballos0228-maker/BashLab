@@ -4,7 +4,7 @@ import type { Progreso } from '../engine/progress';
 import { libreta, buscarEnLibreta } from '../engine/practica';
 import { Md } from './md';
 import { Codigo } from './exercises';
-import { Conchita } from './Mascot';
+import { Bashi } from './Mascot';
 
 export function LibretaView({ p }: { p: Progreso }) {
   const [q, setQ] = useState('');
@@ -27,7 +27,7 @@ export function LibretaView({ p }: { p: Progreso }) {
       </section>
       {todas.length === 0 ? (
         <section class="tarjeta vacio">
-          <Conchita humor="pensando" size={100} />
+          <Bashi humor="pensando" size={100} />
           <p>Tu libreta está vacía. Termina tu primera lección y aquí aparecerán los conceptos que aprendas.</p>
         </section>
       ) : xs.length === 0 ? (

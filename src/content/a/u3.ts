@@ -84,11 +84,11 @@ export const U3: Unidad = {
         [archivo('notas.txt', { contiene: '- Revisar respaldos' }), archivo('notas.txt', { contiene: 'Pendientes de hoy' })],
         'nano notas.txt',
         'Así se editan archivos de configuración en un servidor.',
-        { solucionEditor: { ruta: 'notas.txt', texto: 'Pendientes de hoy:\n- Revisar tickets abiertos\n- Llamar a sucursal 1007\n- Aprender bash con Conchita\n- Revisar respaldos\n' } },
+        { solucionEditor: { ruta: 'notas.txt', texto: 'Pendientes de hoy:\n- Revisar tickets abiertos\n- Llamar a sucursal 1007\n- Aprender bash con Bashi\n- Revisar respaldos\n' } },
       ),
       emp('Une cada atajo de nano.', [['^O', 'Guardar'], ['^X', 'Salir'], ['^K', 'Cortar línea'], ['^W', 'Buscar']], 'Los atajos aparecen siempre abajo de la pantalla de nano.'),
       vf('En nano puedes moverte con las flechas del teclado.', true, 'Sí, y con Inicio/Fin.'),
-      om('Escribiste `vi archivo` por accidente. ¿Qué te sugiere Conchita?', ['Apagar el servidor', 'Usar nano, que es más sencillo', 'Reiniciar la terminal', 'Nada'], 1, 'vi es muy poderoso pero difícil al inicio. Aquí usamos nano.'),
+      om('Escribiste `vi archivo` por accidente. ¿Qué te sugiere Bashi?', ['Apagar el servidor', 'Usar nano, que es más sencillo', 'Reiniciar la terminal', 'Nada'], 1, 'vi es muy poderoso pero difícil al inicio. Aquí usamos nano.'),
       tarea(
         'Crea con nano el archivo practicas/lista.txt con estas dos líneas:\n```\nCaja 1\nCaja 2\n```',
         [archivo('practicas/lista.txt', { contenido: 'Caja 1\nCaja 2' })],

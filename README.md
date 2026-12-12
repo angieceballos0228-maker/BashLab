@@ -1,6 +1,6 @@
 # BashLab 🐢
 
-App para aprender **Bash desde cero** con lecciones cortas y una terminal simulada en el navegador. Te acompaña Conchita, una tortuga cuya concha es una terminal (en inglés, *shell* = concha).
+App para aprender **Bash desde cero** con lecciones cortas y una terminal simulada en el navegador. Te acompaña Bashi, una tortuga cuya concha es una terminal (en inglés, *shell* = concha).
 Todo pasa en un servidor ficticio, **deltasim**, de la empresa ficticia *Farmacias Ficticias*.
 Funciona sin internet y no necesita servidor: es un solo archivo HTML.
 
@@ -55,7 +55,7 @@ npm run golden
 - **Terminal** (xterm.js) con edición de línea, historial, Tab para completar, prompt de continuación (`>`), Ctrl+C y barra de teclas en celular.
 - **nano simulado**, con resaltado de sintaxis y sus atajos (^O guardar, ^X salir, ^W buscar…).
 - **Motor de lecciones** con los 13 tipos de ejercicio (incluye escribir scripts que se prueban con varios argumentos y entradas).
-- **Conchita** te explica cada error en español sencillo.
+- **Bashi** te explica cada error en español sencillo.
 - **XP, vidas, racha, meta diaria, cofres, estrellas y logros.** Los ejercicios fallados quedan en **Repasar errores**.
 - **Fuerza por habilidad**: cada lección es una habilidad cuya fuerza baja con el tiempo y con los errores. El mapa avisa cuáles se están debilitando y **Practicar** arma una sesión con las más débiles (y devuelve una vida).
 - **Mi libreta**: cada concepto aprendido queda ahí, con ejemplo y buscador.

@@ -6,10 +6,10 @@ import type { Machine } from '../shell/interpreter';
 import type { CommandRecord } from '../term/terminal';
 import { explicarError, erroresDePrincipiante, avisos, type Nota } from '../engine/explain';
 import { TerminalView } from './TerminalView';
-import { ConchitaPanel } from './ConchitaPanel';
+import { BashiPanel } from './BashiPanel';
 import { Md } from './md';
 import { resaltar } from './Nano';
-import { Conchita } from './Mascot';
+import { Bashi } from './Mascot';
 
 export interface Checker {
   listo: boolean;
@@ -71,7 +71,7 @@ export function Concepto({ ex, bind }: ExProps) {
         </div>
       )}
       <div class="concepto-mascota" aria-hidden="true">
-        <Conchita humor={ex.codigo ? 'pensando' : 'feliz'} size={150} />
+        <Bashi humor={ex.codigo ? 'pensando' : 'feliz'} size={150} />
       </div>
     </div>
   );
@@ -414,7 +414,7 @@ export function Tarea({ ex, bind, bloqueado, autoOk, fontSize }: ExProps) {
   return (
     <div class="tarea">
       {m ? <TerminalView machine={m} cwd={ex.cwdInicial} fontSize={fontSize} onCommand={(r) => void onCommand(r)} class="term-tarea" /> : <div class="term-cargando">Preparando el servidor…</div>}
-      <ConchitaPanel notas={notas} compacto />
+      <BashiPanel notas={notas} compacto />
     </div>
   );
 }

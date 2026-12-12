@@ -3,7 +3,7 @@ import type { Leccion, Unidad } from '../engine/types';
 import type { Progreso } from '../engine/progress';
 import { SECCIONES, PROXIMAS } from '../content';
 import { estadoLeccion, unidadCompletada, unidadDesbloqueada, cofreTras, siguienteLeccion, COFRE_XP } from '../engine/path';
-import { Conchita } from './Mascot';
+import { Bashi } from './Mascot';
 import { Codigo } from './exercises';
 
 interface Props {
@@ -23,7 +23,7 @@ export function MapView({ p, onAbrir, onCofre, onRepaso, onPracticar, debiles }:
   return (
     <div class="mapa">
       <section class="mapa-head">
-        <Conchita humor={sig ? 'feliz' : 'fiesta'} size={110} />
+        <Bashi humor={sig ? 'feliz' : 'fiesta'} size={110} />
         <div>
           <h1>{sig ? `¡A practicar${p.ajustes.nombre ? `, ${p.ajustes.nombre}` : ''}!` : '¡Terminaste todo lo disponible!'}</h1>
           <p>{sig ? `Sigue con: ${sig.u.titulo} · ${sig.l.titulo}` : 'Mientras llegan las siguientes secciones, repasa o juega en el Laboratorio.'}</p>

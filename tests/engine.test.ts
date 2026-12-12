@@ -56,7 +56,7 @@ describe('progreso', () => {
   });
 });
 
-describe('Conchita te explica', () => {
+describe('Bashi te explica', () => {
   it('espacios alrededor del =', () => {
     const n = explicarError('x = 5', 'bash: x: command not found\n', 127);
     expect(n[0].titulo).toMatch(/Espacios/);

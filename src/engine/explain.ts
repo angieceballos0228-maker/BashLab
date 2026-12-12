@@ -1,4 +1,4 @@
-// "Conchita te explica": traduce errores de bash a español sencillo
+// "Bashi te explica": traduce errores de bash a español sencillo
 // y detecta errores típicos de principiante en lo que se escribió.
 import { COMMANDS } from '../commands';
 import { BUILTINS } from '../shell/builtins';

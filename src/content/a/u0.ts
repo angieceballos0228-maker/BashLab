@@ -10,7 +10,7 @@ export const U0: Unidad = {
   lecciones: [
     leccion('u0-l1', '¿Qué es la terminal?', ['cmd:echo', 'cmd:whoami', 'cmd:hostname'], [
       concepto(
-        '¡Hola! Soy Conchita 🐢',
+        '¡Hola! Soy Bashi 🐢',
         'La terminal es una forma de platicar con la computadora usando texto: tú escribes una orden (un comando), presionas Enter y la computadora responde.\n\nEn tu trabajo vas a conectarte a servidores Linux que no tienen ventanas ni ratón: solo terminal. Aquí practicamos en un servidor de mentiritas llamado **deltasim**, de la empresa ficticia *Farmacias Ficticias*. Nada de lo que hagas aquí puede romper algo real.',
       ),
       concepto(
@@ -21,7 +21,7 @@ export const U0: Unidad = {
       om('¿Y qué parte es tu usuario?', ['deltasim', '$', 'angie', '~'], 2, 'Lo que va antes de la @ es el usuario con el que entraste.'),
       vf('El símbolo $ del prompt se escribe como parte del comando.', false, 'El $ lo pone la terminal. Tú escribes solo lo que va después.'),
       concepto('Tu primer comando: echo', '`echo` repite lo que le escribas. Es como decirle a la terminal «di esto».\n\nEjemplo: `echo Hola` muestra Hola.', { codigo: 'echo Hola' }),
-      qi('echo Hola Conchita', 'echo muestra en pantalla lo que va después de él.'),
+      qi('echo Hola Bashi', 'echo muestra en pantalla lo que va después de él.'),
       tarea('Pregúntale a la terminal quién eres: escribe `whoami` y presiona Enter.', [usa('cmd:whoami'), salida({ contiene: 'angie' })], 'whoami', 'whoami («who am I», ¿quién soy?) muestra tu usuario.'),
       tarea('Ahora pregúntale cómo se llama el servidor: escribe `hostname`.', [usa('cmd:hostname'), salida({ contiene: 'deltasim' })], 'hostname', 'hostname muestra el nombre de la máquina en la que estás. Es muy útil cuando tienes varias sesiones abiertas a distintos servidores.'),
       trad('Haz que la terminal muestre: Hola mundo', 'echo Hola mundo', 'Con echo puedes mostrar cualquier texto.'),

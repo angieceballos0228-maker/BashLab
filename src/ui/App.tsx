@@ -35,7 +35,7 @@ import { MapView } from './MapView';
 import { LessonPlayer, type ResultadoLeccion } from './Lesson';
 import { Lab } from './Lab';
 import { Perfil, AjustesView } from './Profile';
-import { Conchita } from './Mascot';
+import { Bashi } from './Mascot';
 
 type Ruta = 'mapa' | 'lab' | 'libreta' | 'perfil' | 'ajustes';
 const RUTAS: Ruta[] = ['mapa', 'lab', 'libreta', 'perfil', 'ajustes'];
@@ -268,7 +268,7 @@ export function App() {
     <div class="app">
       <header class="top">
         <a class="marca" href="#mapa" onClick={() => ir('mapa')} aria-label="BashLab, inicio">
-          <Conchita size={44} />
+          <Bashi size={44} />
           <span>
             Bash<b>Lab</b>
           </span>
@@ -311,7 +311,7 @@ export function App() {
         )}
         {resumen ? (
           <div class="resumen tarjeta">
-            <Conchita humor={resumen.aprobado ? 'fiesta' : 'pensando'} size={140} />
+            <Bashi humor={resumen.aprobado ? 'fiesta' : 'pensando'} size={140} />
             <h1>{resumen.aprobado ? (resumen.l.examen ? '¡Examen aprobado!' : '¡Lección terminada!') : 'Te faltó poquito'}</h1>
             {!resumen.aprobado && <p>Para aprobar el examen necesitas 80% de aciertos. Repasa y vuelve a intentarlo: ¡ya casi!</p>}
             <div class="stats">

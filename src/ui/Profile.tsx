@@ -4,7 +4,7 @@ import { LOGROS, exportar, validarImportado, xpHoy, rachaVigente, hoy, barras, t
 import { todasLasLecciones, totalEjercicios, SECCIONES } from '../content';
 import { habilidadesAprendidas } from '../engine/practica';
 import type { EstadoNube } from '../engine/nube';
-import { Conchita } from './Mascot';
+import { Bashi } from './Mascot';
 
 export function Fuerza({ f }: { f: number }) {
   const n = barras(f);
@@ -64,10 +64,10 @@ export function Perfil({ p, nube, onImportar, onReiniciar }: { p: Progreso; nube
   return (
     <div class="perfil">
       <section class="tarjeta perfil-head">
-        <Conchita humor="feliz" size={100} />
+        <Bashi humor="feliz" size={100} />
         <div>
           <h1>{p.ajustes.nombre || 'Tu perfil'}</h1>
-          <p class="muted">Aprendiendo Bash con Conchita</p>
+          <p class="muted">Aprendiendo Bash con Bashi</p>
         </div>
       </section>
       <section class="stats">

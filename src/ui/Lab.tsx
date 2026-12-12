@@ -1,7 +1,7 @@
-// Laboratorio: terminal libre con Conchita al lado y botón para reiniciar el mundo.
+// Laboratorio: terminal libre con Bashi al lado y botón para reiniciar el mundo.
 import { useMemo, useRef, useState } from 'preact/hooks';
 import { TerminalView } from './TerminalView';
-import { ConchitaPanel } from './ConchitaPanel';
+import { BashiPanel } from './BashiPanel';
 import { createDeltasim } from '../world/deltasim';
 import { explicarError, erroresDePrincipiante, avisos, type Nota } from '../engine/explain';
 import type { Machine } from '../shell/interpreter';
@@ -34,7 +34,7 @@ function guardarMundo(m: Machine) {
 let mundoActual: Machine | null = null;
 
 const GREETING =
-  '\x1b[1;33mLaboratorio de Conchita\x1b[0m · servidor \x1b[1mdeltasim\x1b[0m (simulado, sin red real)\r\n' +
+  '\x1b[1;33mLaboratorio de Bashi\x1b[0m · servidor \x1b[1mdeltasim\x1b[0m (simulado, sin red real)\r\n' +
   'Aquí puedes practicar lo que quieras. Escribe \x1b[1mhelp\x1b[0m o \x1b[1mman ls\x1b[0m si necesitas ayuda.\r\n\r\n';
 
 const CHULETA: [string, string][] = [
@@ -99,7 +99,7 @@ export function Lab({ fontSize, onComando }: { fontSize: number; onComando: () =
         <TerminalView machine={m} fontSize={fontSize} greeting={GREETING} historyKey="conchita-shell-historial" onCommand={onCommand} resetKey={rk} class="term-lab" />
       </div>
       <div class="lab-side">
-        <ConchitaPanel notas={notas} />
+        <BashiPanel notas={notas} />
         <details class="chuleta" open>
           <summary>Acordeón rápido</summary>
           <table>

@@ -119,7 +119,7 @@ export function seedSpec(): Record<string, Spec> {
             '.profile': '# ~/.profile\n[ -f ~/.bashrc ] && . ~/.bashrc\n',
             '.bash_history': '',
             '.secreto': 'Si ves esto es porque usaste ls -a. ¡Bien!\n',
-            'notas.txt': 'Pendientes de hoy:\n- Revisar tickets abiertos\n- Llamar a sucursal 1007\n- Aprender bash con Conchita\n',
+            'notas.txt': 'Pendientes de hoy:\n- Revisar tickets abiertos\n- Llamar a sucursal 1007\n- Aprender bash con Bashi\n',
             'equipos.txt': EQUIPOS_TXT,
             'sucursales.txt': SUCURSALES_TXT,
             'tickets.csv': TICKETS_CSV,

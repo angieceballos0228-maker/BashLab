@@ -87,7 +87,7 @@ export const hostname: CommandImpl = async (c) => {
 
 export const uname: CommandImpl = async (c) => {
   const a = c.argv.slice(1).join('');
-  const k = 'Linux', n = c.sh.machine.hostname, r = '5.15.0-122-ficticio', v = '#132-Conchita SMP', m = 'x86_64';
+  const k = 'Linux', n = c.sh.machine.hostname, r = '5.15.0-122-ficticio', v = '#132-Bashi SMP', m = 'x86_64';
   if (a.includes('a')) await c.stdout.write(`${k} ${n} ${r} ${v} ${m} ${m} ${m} GNU/Linux\n`);
   else {
     const parts: string[] = [];
@@ -222,7 +222,7 @@ export const nano: CommandImpl = async (c) => {
 
 export const vi: CommandImpl = async (c) => {
   await c.stderr.write(
-    '\x1b[33mConchita:\x1b[0m vi/vim es un editor muy poderoso, pero al principio cuesta hasta salir de él (es :q!).\n' +
+    '\x1b[33mBashi:\x1b[0m vi/vim es un editor muy poderoso, pero al principio cuesta hasta salir de él (es :q!).\n' +
       `Aquí usamos nano, que es más amable: \x1b[1mnano ${c.argv.slice(1).join(' ') || 'archivo'}\x1b[0m\n`,
   );
   return 1;
@@ -293,7 +293,7 @@ export const bash: CommandImpl = async (c) => {
   }
   if (!rest.length || readStdin) {
     if (c.stdin.isTTY) {
-      await c.stderr.write('\x1b[33mConchita:\x1b[0m ya estás dentro de bash. Para correr un script usa: bash script.sh\n');
+      await c.stderr.write('\x1b[33mBashi:\x1b[0m ya estás dentro de bash. Para correr un script usa: bash script.sh\n');
       return 0;
     }
     const src = await c.stdin.readAll();

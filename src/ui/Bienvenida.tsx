@@ -1,6 +1,6 @@
 // Primera visita: cómo te llamamos y cuál es tu meta diaria.
 import { useEffect, useState } from 'preact/hooks';
-import { Conchita } from './Mascot';
+import { Bashi } from './Mascot';
 import { nombreDeCuenta } from '../engine/nube';
 
 const METAS: [number, string][] = [
@@ -32,8 +32,8 @@ export function Bienvenida({ enCuenta, onListo }: { enCuenta: boolean; onListo: 
           if (limpio) onListo(limpio, meta);
         }}
       >
-        <Conchita humor="feliz" size={120} />
-        <h1>¡Hola! Soy Conchita</h1>
+        <Bashi humor="feliz" size={120} />
+        <h1>¡Hola! Soy Bashi</h1>
         <p>Te voy a enseñar Bash desde cero, en lecciones cortas, con una terminal de práctica. No necesitas saber nada antes.</p>
         <label class="campo">
           ¿Cómo te llamo?

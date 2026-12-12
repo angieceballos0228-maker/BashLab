@@ -1,7 +1,7 @@
-// Conchita: una tortuga cuyo caparazón es una pequeña terminal. Dibujo propio.
+// Bashi: una tortuga cuyo caparazón es una pequeña terminal. Dibujo propio.
 export type Humor = 'feliz' | 'pensando' | 'oops' | 'fiesta' | 'dormida';
 
-export function Conchita({ humor = 'feliz', size = 96, title = 'Conchita' }: { humor?: Humor; size?: number; title?: string }) {
+export function Bashi({ humor = 'feliz', size = 96, title = 'Bashi' }: { humor?: Humor; size?: number; title?: string }) {
   const ojos =
     humor === 'dormida' ? (
       <g stroke="#1d2630" stroke-width="2.2" stroke-linecap="round" fill="none">
@@ -27,7 +27,7 @@ export function Conchita({ humor = 'feliz', size = 96, title = 'Conchita' }: { h
   const pantalla = humor === 'oops' ? '#3a1d22' : '#0f1720';
   const texto = humor === 'oops' ? '#ff6b6b' : humor === 'fiesta' ? '#7bd88f' : '#ffb347';
   return (
-    <svg viewBox="0 0 140 110" width={size} height={(size * 110) / 140} role="img" aria-label={title} class={`conchita conchita-${humor}`}>
+    <svg viewBox="0 0 140 110" width={size} height={(size * 110) / 140} role="img" aria-label={title} class={`bashi bashi-${humor}`}>
       <title>{title}</title>
       {/* patas */}
       <g fill="#4fb3a9" stroke="#2c7d76" stroke-width="2">

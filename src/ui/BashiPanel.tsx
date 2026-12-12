@@ -1,6 +1,6 @@
-// Panel "Conchita te explica": traduce errores y da consejos.
+// Panel "Bashi te explica": traduce errores y da consejos.
 import type { Nota } from '../engine/explain';
-import { Conchita, type Humor } from './Mascot';
+import { Bashi, type Humor } from './Mascot';
 
 const IDLE = [
   'Escribe un comando y presiona Enter. Si algo sale mal, aquí te explico qué pasó.',
@@ -9,14 +9,14 @@ const IDLE = [
   'Tip: si algo no termina, Ctrl+C lo detiene.',
 ];
 
-export function ConchitaPanel({ notas, compacto }: { notas: Nota[]; compacto?: boolean }) {
+export function BashiPanel({ notas, compacto }: { notas: Nota[]; compacto?: boolean }) {
   const humor: Humor = notas.some((n) => n.tipo === 'error') ? 'oops' : notas.some((n) => n.tipo === 'aviso') ? 'pensando' : notas.length ? 'feliz' : 'feliz';
   const idle = IDLE[Math.floor(Date.now() / 60000) % IDLE.length];
   return (
-    <aside class={`conchita-panel ${compacto ? 'compacto' : ''}`} aria-live="polite" aria-label="Conchita te explica">
+    <aside class={`bashi-panel ${compacto ? 'compacto' : ''}`} aria-live="polite" aria-label="Bashi te explica">
       <div class="cp-head">
-        <Conchita humor={humor} size={compacto ? 56 : 76} />
-        <strong>Conchita te explica</strong>
+        <Bashi humor={humor} size={compacto ? 56 : 76} />
+        <strong>Bashi te explica</strong>
       </div>
       {notas.length === 0 ? (
         <p class="cp-idle">{idle}</p>
